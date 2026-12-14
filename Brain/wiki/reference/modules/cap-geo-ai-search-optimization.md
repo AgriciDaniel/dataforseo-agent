@@ -48,7 +48,7 @@ GEO produces a small set of standard metrics:
 
 ## Cost & method notes
 - GEO with DataForSEO is pay-as-you-go infrastructure: LLM Mentions $0.10/request + $0.001/row, about $1.10 per 1,000 rows and no monthly minimum since 2026-07-01; LLM Responses Live $0.0006/task plus model token charges (Standard $0.0002 + $0.01 refundable prepayment), LLM Scraper $0.0012 Standard / $0.0024 Priority / $0.004 Live per result (ChatGPT and Gemini only), AI Keyword Data $0.01/task + $0.0001/keyword (catalog, 2026-11-06). See [[cap-queue-priority-cost-model]].
-- DataForSEO is cheaper and fully programmable vs finished SaaS dashboards (Profound, Peec AI, Otterly at roughly $29-$499/mo), but you supply the prompt design, scoring logic, and dashboards.
+- DataForSEO is fully programmable raw data: you supply the prompt design, scoring logic, and dashboards.
 
 ## When to use / how it fits
 GEO is operationalized as [[ai-visibility-tracking]]: sample prompts and pull mentions on a cadence, then build a citation dashboard. Optimization best practices from the GEO paper's controlled tests: adding quotations was the best performer (around 41% lift in position-adjusted word count), adding statistics around 30-40%, and citing sources around 30%, while keyword stuffing did not transfer. Large correlation studies (Ahrefs, 75,000 brands) found YouTube mentions and branded web mentions correlate far more strongly with AI visibility than backlinks. The answer surfaces are profiled in [[plat-ai-assistants]] and the models in [[plat-ai-assistants|LLM model providers]].

@@ -2,6 +2,25 @@
 
 All notable changes to DataForSEO Agent. Versions follow `tools/VERSION`.
 
+## Unreleased
+
+### Removed
+- Brain: the vendor comparison note and the when-not-to-use note, plus the competitor positioning
+  table in `references/market-research.md`. Vendor comparisons are now out of scope for the Brain.
+- Engine: the Exa, Parallel, Tavily and TinyFish web search providers, a local change to the forked
+  engine. Firecrawl is the only built-in web search provider left. A config or saved choice that
+  still names a removed provider is ignored, and the agent asks which provider to use, as it does
+  when none is set. With no provider at all, the web search tool is not offered to the model.
+
+### Changed
+- Brain: the remaining notes and the Backlinks module describe DataForSEO on its own terms (about
+  1.96T live backlinks, pay-as-you-go pricing) without third-party price comparisons.
+- Brain: the research pack drops 14 uncited sources about other SEO data vendors and now holds 90
+  dated citations. SKILL.md and the product boundaries say the Brain does not cover or compare
+  other SEO tools.
+- Brain: the live test harness demo for Labs domain_intersection now uses searchengineland.com as
+  the second domain. Fixtures recorded on 2026-06-26 used the previous domain and were not regenerated.
+
 ## 0.2.1 (2026-11-16)
 
 ### Changed

@@ -14,7 +14,7 @@ export const NO_RESULTS = "No search results found. Please try a different query
 const providerSelectionLock = Semaphore.makeUnsafe(1)
 const httpErrors = new Map([
   [429, "Web search rate limited (HTTP 429)"],
-  [401, "Web search authentication failed (HTTP 401)"],
+  [401, "Web search authentication failed (HTTP 401): add or check the provider API key with /connect"],
 ])
 
 export const description = `Search the web using the user's selected search integration. Use this for current information beyond knowledge cutoff.

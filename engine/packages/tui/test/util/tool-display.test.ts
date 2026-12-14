@@ -21,10 +21,10 @@ test("normalizes shared tool primitives", () => {
 
 describe("webSearchProviderLabel", () => {
   test("labels known providers", () => {
-    expect(webSearchProviderLabel("parallel")).toBe("Web Search via Parallel")
-    expect(webSearchProviderLabel("exa")).toBe("Web Search via Exa")
+    expect(webSearchProviderLabel("bluebird")).toBe("Web Search via Bluebird")
+    expect(webSearchProviderLabel("ant")).toBe("Web Search via Ant")
     expect(webSearchProviderLabel("firecrawl")).toBe("Web Search via Firecrawl")
-    expect(webSearchProviderLabel("tavily")).toBe("Web Search via Tavily")
+    expect(webSearchProviderLabel("condor")).toBe("Web Search via Condor")
   })
 
   test("labels providers dynamically", () => {
@@ -47,7 +47,7 @@ describe("webSearchProviderLabel", () => {
 
 describe("toolDisplayMetadata", () => {
   test("returns tool metadata for non-pending states", () => {
-    const metadata = { provider: "parallel", numResults: 3 }
+    const metadata = { provider: "bluebird", numResults: 3 }
 
     expect(toolDisplayMetadata({ status: "running", metadata })).toBe(metadata)
     expect(toolDisplayMetadata({ status: "completed", metadata })).toBe(metadata)
@@ -55,7 +55,7 @@ describe("toolDisplayMetadata", () => {
   })
 
   test("does not expose pending or malformed metadata", () => {
-    expect(toolDisplayMetadata({ status: "streaming", metadata: { provider: "exa" } })).toEqual({})
+    expect(toolDisplayMetadata({ status: "streaming", metadata: { provider: "ant" } })).toEqual({})
     expect(toolDisplayMetadata({ status: "completed" })).toEqual({})
     expect(toolDisplayMetadata({ status: "completed", metadata: null })).toEqual({})
     expect(toolDisplayMetadata({ status: "completed", metadata: [] })).toEqual({})

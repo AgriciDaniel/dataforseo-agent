@@ -42,12 +42,12 @@ DataForSEO is an API-first data provider that runs its own collection infrastruc
 Live SERP/Keywords cost more and are fresher; Labs/Databases are pre-indexed and cheaper (Labs "is not a scraper" - it queries a pre-computed database of 8B+ keywords). Practitioner estimates put routing non-fresh queries to Labs at ~60-70% cheaper (third-party estimate, not official). Update cycles: SERP/app listings every 60 and 90 days; keyword data monthly; historical SERP snapshots from Aug 2021; historical keyword data from 2019. See [[cap-queue-priority-cost-model]] and [[dec-labs-vs-live-apis]].
 
 ## When to use / how it fits
-Use this to judge data freshness and accuracy when choosing endpoints in [[which-api-for-which-job]] and [[dataforseo-vs-ahrefs-semrush-moz]]. It explains the volume choices in [[keyword-research]] and the lineage behind [[cap-keywords-data-api]] and [[cap-backlinks-api]].
+Use this to judge data freshness and accuracy when choosing endpoints in [[which-api-for-which-job]]. It explains the volume choices in [[keyword-research]] and the lineage behind [[cap-keywords-data-api]] and [[cap-backlinks-api]].
 
 ## Gotchas / limits
 - Default plain search volume mirrors Google Keyword Planner averages unless you opt into the clickstream-refined endpoint.
 - Tool-to-tool volume discrepancies commonly run 30%-200% because clickstream panels are samples, not censuses - treat volumes as relative indicators.
-- DataForSEO's backlink/keyword index is smaller than Ahrefs (35T) / Semrush (43T) backlinks; link-depth-critical work may still favor those. See [[dataforseo-vs-ahrefs-semrush-moz|Ahrefs]], [[dataforseo-vs-ahrefs-semrush-moz|Semrush]].
+- DataForSEO's live backlink index is about 1.96T links; check that depth fits link-critical work.
 - Upstream Google Ads bucketing (~80 logarithmic values) is the root cause the DataForSEO Search Volume metric tries to break. See [[ent-google-ads-keyword-planner]].
 
 - Clickstream is sourced from own and partner panels. See [[ent-clickstream-data]].
@@ -63,7 +63,6 @@ Use this to judge data freshness and accuracy when choosing endpoints in [[which
 - [[ent-dataforseo]]
 - [[ent-clickstream-data]]
 - [[ent-google-ads-keyword-planner]]
-- [[dataforseo-vs-ahrefs-semrush-moz]]
 - [[dec-labs-vs-live-apis]]
 
 ## Sources

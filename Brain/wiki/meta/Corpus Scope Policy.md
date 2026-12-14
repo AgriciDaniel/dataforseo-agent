@@ -15,9 +15,9 @@ tags: [dataforseo, meta, policy]
 
 ## In scope
 - DataForSEO APIs, endpoints, execution modes, billing, limits, errors, sandbox, MCP server, and workflows built on them.
-- Comparison context with other SEO data vendors, only inside [[dataforseo-vs-ahrefs-semrush-moz]] and [[when-not-to-use-dataforseo]].
 
 ## Out of scope
+- Comparisons with other SEO data vendors.
 - How-to content for other SEO tools, general SEO theory not tied to a DataForSEO call, personal or machine-specific setup, product marketing.
 - Out-of-scope material found during maintenance moves to `_review/archive/`.
 

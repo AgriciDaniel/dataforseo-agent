@@ -31,7 +31,7 @@ that picks the right endpoint, prices it before spending, and runs proven workfl
 
 ## Boundaries
 
-- DataForSEO only. Other SEO tools appear only as comparison context in `wiki/decisions/`.
+- DataForSEO only. The Brain does not describe or compare other SEO tools or data vendors.
 - Endpoint paths, parameters and prices come from the endpoint catalog (`research/endpoints.json` in the
   app repo). When a note and the catalog disagree, the catalog wins.
 - Advisory and read-only. No credentials, tokens or `.env` values in any note, fixture or log; credentials

@@ -13,6 +13,14 @@ confidence: practitioner
 
 > Append-only; newest on top. Hub: [[index|Master Index]].
 
+## 2026-12-14 - Vendor comparison content removed
+Removed the notes that compared DataForSEO with other SEO data vendors or pointed readers to them.
+
+- **Deleted:** the vendor comparison decision and the when-not-to-use decision.
+- **Reworded:** index-size and pricing lines in [[ent-dataforseo]], [[cap-backlinks-api]], [[cap-backlinks-bulk-metrics]], [[cap-data-collection-methodology]], [[ent-clickstream-data]], [[ent-google-ads-keyword-planner]], [[dec-cost-control-strategy]], [[overview]] and the [[backlinks]] module now describe DataForSEO on its own terms (about 1.96T live backlinks, pay-as-you-go).
+- **Scope:** [[Corpus Scope Policy]] now lists vendor comparisons as out of scope. [[index]], the platform map canvas and the page registry no longer list the removed notes.
+- **Research pack:** removed 14 uncited sources about other SEO data vendors; [[research-pack-2026-06-26]] now holds 90 dated citations.
+
 ## 2026-11-06 - Restructured into the agent layout
 Approved by the lead (dataforseo-agent-42) to match the `tools/bridge.py` contract.
 
@@ -25,7 +33,7 @@ Approved by the lead (dataforseo-agent-42) to match the `tools/bridge.py` contra
 Audited with Brainstein 2.0.0 and a full manual read of every wiki note. Details and the proposed target structure: `_review/REVIEW.md`.
 
 - **Removed duplication:** 83 repeated bullets cut from padded Gotchas tails (notes had been padded to clear an 80-line gate); padded sections trimmed in 5 notes.
-- **Merged:** `ent-ahrefs`, `ent-semrush`, `ent-moz` into [[dataforseo-vs-ahrefs-semrush-moz]]; `ent-llm-model-providers` into [[plat-ai-assistants]]; `ent-dataforseo-mcp-server` into [[cap-mcp-server-integration]]. Originals kept under `_review/archive/`.
+- **Merged:** `ent-ahrefs`, `ent-semrush`, `ent-moz` into the vendor comparison note (removed 2026-12-14); `ent-llm-model-providers` into [[plat-ai-assistants]]; `ent-dataforseo-mcp-server` into [[cap-mcp-server-integration]]. Originals kept under `_review/archive/`.
 - **Fixed:** broken link and typo in [[which-api-for-which-job]]; router and [[ecommerce-product-research]] pointed at a Google Shopping `live` path that does not exist; reviews routed to the POI database; "Merchant is an add-on" (stale); "$0.002 per result" mislabels (per SERP request).
 - **Flagged stale:** 51 notes with prices carry `price_status: pre-2026-07-01-repricing`. No new prices were invented; current figures come from the endpoint catalog.
 - **Removed scaffolding:** SEOus dashboard coupling, release and community files, sample vault, site/dist (not copied).
@@ -56,7 +64,7 @@ Built the brain as an orchestrated run: a watcher thread plus parallel secretari
   See [[cap-queue-priority-cost-model]] and `_cost-log.json`.
 - **Research:** four fact-checked reports (competitive/market, AI-GEO practice, cost-and-lifecycle,
   MCP-and-integration) with ~86 trustworthy external sources, feeding
-  [[dataforseo-vs-ahrefs-semrush-moz]], [[cap-geo-ai-search-optimization]], and [[dec-cost-control-strategy]].
+  the vendor comparison note (removed 2026-12-14), [[cap-geo-ai-search-optimization]], and [[dec-cost-control-strategy]].
 - **Synthesis:** 68 content notes across [[index|concepts]], [[index|platforms]],
   [[index|entities]], [[index|flows]], and [[index|decisions]],
   every note >= 80 lines and >= 8 wikilinks, every claim traced to [[research-pack-2026-06-26|the research pack]].

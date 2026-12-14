@@ -38,6 +38,36 @@ describe("ConfigWebSearchPlugin.Plugin", () => {
       )
     }).pipe(Effect.provide(Config.testLayer([configured(false)]))),
   )
+
+  // Exa, Parallel, Tavily and TinyFish were removed from the built-in providers. A config or a saved
+  // choice that still names one must fall back to asking for a provider, not crash or search elsewhere.
+  for (const removed of ["exa", "parallel", "tavily", "tinyfish"]) {
+    it.live(`falls back when the config names the removed ${removed} provider`, () =>
+      Effect.gen(function* () {
+        const websearch = yield* WebSearch.Service
+        const plugins = yield* Plugin.Service
+        yield* websearch.transform((editor) =>
+          editor.add({ id: WebSearch.ID.make("test"), name: "Test", execute: () => Effect.succeed([]) }),
+        )
+        yield* ConfigWebSearchPlugin.Plugin.effect(yield* PluginHost.make(plugins, "test"))
+
+        expect(yield* websearch.default()).toBeUndefined()
+        expect((yield* websearch.query({ query: "effect" }).pipe(Effect.flip))._tag).toBe("WebSearch.ProviderRequired")
+        expect(
+          (yield* websearch.query({ query: "effect", providerID: WebSearch.ID.make(removed) }).pipe(Effect.flip))._tag,
+        ).toBe("WebSearch.ProviderNotFound")
+
+        yield* websearch.select(WebSearch.ID.make(removed))
+        expect(yield* websearch.default()).toBeUndefined()
+        expect((yield* websearch.query({ query: "saved" }).pipe(Effect.flip))._tag).toBe("WebSearch.ProviderRequired")
+        expect(yield* websearch.providers()).toEqual([{ id: WebSearch.ID.make("test"), name: "Test" }])
+      }).pipe(
+        Effect.provide(
+          Config.testLayer([configured(new ConfigWebSearch.Info({ provider: WebSearch.ID.make(removed) }))]),
+        ),
+      ),
+    )
+  }
 })
 
 function configured(websearch: ConfigWebSearch.Selection): Document {

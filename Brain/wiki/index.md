@@ -88,9 +88,7 @@ Endpoint truth (paths, parameters, prices) is the catalog in `research/endpoints
 - Open unknowns: [[sandbox-coverage-unknown]], [[platform-updates-after-2026-07-08]], [[live-model-lists-not-fetched]], [[which-workflow-steps-can-be-tested-free]], [[sandbox-coverage-probe]]
 
 ## Decisions
-- [[dataforseo-vs-ahrefs-semrush-moz]] - DataForSEO vs Ahrefs / Semrush / Moz
 - [[mcp-vs-raw-rest]] - MCP server vs raw REST
-- [[when-not-to-use-dataforseo]] - When NOT to use DataForSEO
 
 ## Reference (read on demand; prices refreshed 2026-11-06 except where flagged)
 - Modules: [[cap-ai-optimization-api]], [[cap-app-data-api]], [[cap-backlinks-api]], [[cap-backlinks-bulk-metrics]], [[cap-business-data-api]], [[cap-content-analysis-api]], [[cap-databases]], [[cap-domain-analytics]], [[cap-geo-ai-search-optimization]], [[cap-keywords-data-api]], [[cap-labs-competitor-research]], [[cap-labs-keyword-research]], [[cap-labs-market-analysis]], [[cap-llm-mentions-visibility]], [[cap-merchant-api]], [[cap-onpage-api]], [[cap-result-tiers-regular-advanced-html]], [[cap-serp-api]], [[cap-serp-google-verticals]], [[cap-serp-non-google-engines]], [[cap-trends-and-clickstream]]

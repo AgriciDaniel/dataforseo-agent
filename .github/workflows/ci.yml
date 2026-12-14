@@ -42,6 +42,9 @@ jobs:
       - name: Test tui
         run: bun test --timeout 30000
         working-directory: engine/packages/tui
+      - name: Test core web search providers
+        run: bun test --timeout 30000 test/plugin/websearch.test.ts test/config/websearch.test.ts
+        working-directory: engine/packages/core
 
   brain:
     name: Brain scripts

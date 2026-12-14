@@ -46,7 +46,6 @@ Beyond Google, Bing, and YouTube, the SERP API exposes four regional engines tha
 ## When to use / how it fits
 - Rank tracking in markets where the regional engine leads: [[rank-tracking]].
 - Regional competitor gap analysis where Google data understates true visibility: [[competitor-gap-analysis]].
-- Choosing whether a job even needs a non-Google engine: [[when-not-to-use-dataforseo]].
 - Engine-by-engine routing: [[which-api-for-which-job]].
 
 ## Gotchas / limits
@@ -70,7 +69,6 @@ Beyond Google, Bing, and YouTube, the SERP API exposes four regional engines tha
 - [[competitor-gap-analysis]]
 - [[which-api-for-which-job]]
 - [[dec-live-vs-standard-vs-priority]]
-- [[when-not-to-use-dataforseo]]
 - [[index]]
 - [[index]]
 

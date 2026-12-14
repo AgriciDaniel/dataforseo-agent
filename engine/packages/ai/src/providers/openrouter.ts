@@ -51,7 +51,7 @@ export type OpenRouterPlugin =
       id: "web"
       max_results?: number
       search_prompt?: string
-      engine?: OpenString<"native" | "exa">
+      engine?: OpenString<"native">
     }>
   | Readonly<{ id: "file-parser"; max_files?: number; pdf?: { engine?: string } }>
   | Readonly<{ id: "moderation" }>
@@ -76,7 +76,7 @@ export interface OpenRouterOptions {
   readonly web_search_options?: Readonly<{
     max_results?: number
     search_prompt?: string
-    engine?: OpenString<"native" | "exa">
+    engine?: OpenString<"native">
   }>
 }
 

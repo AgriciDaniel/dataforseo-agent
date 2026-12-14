@@ -44,7 +44,7 @@ DataForSEO's PAYG model makes spend a direct function of how you call it. The sa
 
 ## When to use / how it fits
 - This is the cost spine for every flow; pair with [[which-api-for-which-job]] (pick the endpoint) and [[dec-live-vs-standard-vs-priority]] (pick the method).
-- It is also why DataForSEO's structural price edge over [[dataforseo-vs-ahrefs-semrush-moz|Ahrefs]]/[[dataforseo-vs-ahrefs-semrush-moz|Semrush]] only materializes if you call it well ([[dataforseo-vs-ahrefs-semrush-moz]]).
+- It is also why DataForSEO's pay-as-you-go pricing only pays off if you call it well.
 
 ## Gotchas / limits
 - Accidental Live-queue usage is the classic overspend; instrument it.
