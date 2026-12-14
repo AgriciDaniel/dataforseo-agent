@@ -2,6 +2,16 @@
 
 All notable changes to DataForSEO Agent. Versions follow `tools/VERSION`.
 
+## Unreleased
+
+### Removed
+- Brain: the vendor comparison note and the when-not-to-use note, plus the competitor positioning
+  table in `references/market-research.md`. Vendor comparisons are now out of scope for the Brain.
+
+### Changed
+- Brain: the remaining notes and the Backlinks module describe DataForSEO on its own terms (about
+  1.96T live backlinks, pay-as-you-go pricing) without third-party price comparisons.
+
 ## 0.2.1 (2026-11-16)
 
 ### Changed
