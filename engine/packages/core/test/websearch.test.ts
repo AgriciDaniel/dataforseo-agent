@@ -62,34 +62,34 @@ describe("WebSearch", () => {
 
   it.effect("executes an explicit provider without changing the default", () =>
     Effect.gen(function* () {
-      yield* register("exa")
-      const parallel = yield* register("parallel")
+      yield* register("ant")
+      const bluebird = yield* register("bluebird")
       const websearch = yield* WebSearch.Service
       const test = yield* TestWebSearch.Service
 
-      expect(yield* websearch.query({ query: "effect", providerID: parallel.providerID })).toEqual(
+      expect(yield* websearch.query({ query: "effect", providerID: bluebird.providerID })).toEqual(
         new WebSearch.Response({
-          providerID: parallel.providerID,
+          providerID: bluebird.providerID,
           results: [
             {
-              url: "https://parallel.example.com",
+              url: "https://bluebird.example.com",
               title: "effect",
-              content: "parallel: effect",
+              content: "bluebird: effect",
               time: {},
             },
           ],
         }),
       )
       expect((yield* websearch.query({ query: "default" }).pipe(Effect.flip))._tag).toBe("WebSearch.ProviderRequired")
-      expect(parallel.calls).toEqual([{ query: "effect" }])
-      expect(test.queries).toEqual([{ query: "effect", providerID: parallel.providerID }, { query: "default" }])
+      expect(bluebird.calls).toEqual([{ query: "effect" }])
+      expect(test.queries).toEqual([{ query: "effect", providerID: bluebird.providerID }, { query: "default" }])
     }),
   )
 
   it.effect("requires a provider when no default is set", () =>
     Effect.gen(function* () {
-      yield* register("exa")
-      yield* register("parallel")
+      yield* register("ant")
+      yield* register("bluebird")
       const websearch = yield* WebSearch.Service
 
       expect((yield* websearch.query({ query: "layers" }).pipe(Effect.flip))._tag).toBe("WebSearch.ProviderRequired")
@@ -98,64 +98,64 @@ describe("WebSearch", () => {
 
   it.effect("uses the default set by a transform", () =>
     Effect.gen(function* () {
-      yield* register("exa")
-      const parallel = yield* register("parallel")
+      yield* register("ant")
+      const bluebird = yield* register("bluebird")
       const websearch = yield* WebSearch.Service
-      yield* websearch.transform((editor) => editor.default.set(parallel.providerID))
+      yield* websearch.transform((editor) => editor.default.set(bluebird.providerID))
 
-      expect((yield* websearch.query({ query: "configured" })).providerID).toBe(parallel.providerID)
+      expect((yield* websearch.query({ query: "configured" })).providerID).toBe(bluebird.providerID)
     }),
   )
 
   it.effect("reloads active transforms from their current source", () =>
     Effect.gen(function* () {
-      const exa = yield* register("exa")
-      const parallel = yield* register("parallel")
+      const ant = yield* register("ant")
+      const bluebird = yield* register("bluebird")
       const websearch = yield* WebSearch.Service
-      const source = { providerID: exa.providerID }
+      const source = { providerID: ant.providerID }
       yield* websearch.transform((editor) => editor.default.set(source.providerID))
 
-      expect((yield* websearch.default())?.id).toBe(exa.providerID)
-      source.providerID = parallel.providerID
+      expect((yield* websearch.default())?.id).toBe(ant.providerID)
+      source.providerID = bluebird.providerID
       yield* websearch.reload()
-      expect((yield* websearch.default())?.id).toBe(parallel.providerID)
+      expect((yield* websearch.default())?.id).toBe(bluebird.providerID)
     }),
   )
 
   it.effect("persists the selected provider in KV", () =>
     Effect.gen(function* () {
-      const parallel = yield* register("parallel")
+      const bluebird = yield* register("bluebird")
       const websearch = yield* WebSearch.Service
       const kv = yield* KV.Service
 
-      yield* websearch.select(parallel.providerID)
+      yield* websearch.select(bluebird.providerID)
 
-      expect(yield* kv.get(WebSearch.ProviderKey)).toBe(parallel.providerID)
-      expect((yield* websearch.query({ query: "remembered" })).providerID).toBe(parallel.providerID)
+      expect(yield* kv.get(WebSearch.ProviderKey)).toBe(bluebird.providerID)
+      expect((yield* websearch.query({ query: "remembered" })).providerID).toBe(bluebird.providerID)
     }),
   )
 
   it.effect("keeps config transforms above the persisted selection", () =>
     Effect.gen(function* () {
-      const exa = yield* register("exa")
-      const parallel = yield* register("parallel")
+      const ant = yield* register("ant")
+      const bluebird = yield* register("bluebird")
       const websearch = yield* WebSearch.Service
-      yield* websearch.select(parallel.providerID)
-      yield* websearch.transform((editor) => editor.default.set(exa.providerID))
+      yield* websearch.select(bluebird.providerID)
+      yield* websearch.transform((editor) => editor.default.set(ant.providerID))
 
-      expect((yield* websearch.query({ query: "configured" })).providerID).toBe(exa.providerID)
+      expect((yield* websearch.query({ query: "configured" })).providerID).toBe(ant.providerID)
     }),
   )
 
   it.effect("keeps the random provider across queries, default lookups, and reloads", () =>
     Effect.gen(function* () {
-      yield* register("exa")
-      yield* register("parallel")
+      yield* register("ant")
+      yield* register("bluebird")
       const websearch = yield* WebSearch.Service
       yield* websearch.transform((editor) => editor.default.set("random"))
 
       const first = yield* websearch.query({ query: "first" })
-      expect(["exa", "parallel"]).toContain(first.providerID)
+      expect(["ant", "bluebird"]).toContain(first.providerID)
       expect((yield* websearch.default())?.id).toBe(first.providerID)
       yield* websearch.reload()
       const results = yield* Effect.all(
@@ -168,8 +168,8 @@ describe("WebSearch", () => {
 
   it.effect("preserves persisted random selection and keeps its provider", () =>
     Effect.gen(function* () {
-      yield* register("exa")
-      yield* register("parallel")
+      yield* register("ant")
+      yield* register("bluebird")
       const websearch = yield* WebSearch.Service
       const kv = yield* KV.Service
       yield* kv.set(WebSearch.ProviderKey, "random")
@@ -182,13 +182,13 @@ describe("WebSearch", () => {
   )
   it.effect("fails over on rate limits with random and keeps the replacement after cooldown", () =>
     Effect.gen(function* () {
-      const exa = yield* register("exa")
-      const parallel = yield* register("parallel")
+      const ant = yield* register("ant")
+      const bluebird = yield* register("bluebird")
       const websearch = yield* WebSearch.Service
       yield* websearch.transform((editor) => editor.default.set("random"))
       const first = yield* websearch.query({ query: "first" })
-      const limited = first.providerID === exa.providerID ? exa : parallel
-      const replacement = first.providerID === exa.providerID ? parallel : exa
+      const limited = first.providerID === ant.providerID ? ant : bluebird
+      const replacement = first.providerID === ant.providerID ? bluebird : ant
       limited.failure.cause = TestWebSearch.httpError()
       const progress: WebSearch.ID[] = []
       expect(
@@ -219,15 +219,15 @@ describe("WebSearch", () => {
 
   it.effect("reselects when a concurrent query cools down the provider while progress is pending", () =>
     Effect.gen(function* () {
-      const exa = yield* register("exa")
-      const parallel = yield* register("parallel")
+      const ant = yield* register("ant")
+      const bluebird = yield* register("bluebird")
       const websearch = yield* WebSearch.Service
       yield* websearch.select("random")
       yield* websearch.query({ query: "seed" })
       const first = yield* websearch.default()
       if (!first) return yield* Effect.die("Expected an automatic provider")
-      const limited = first.id === exa.providerID ? exa : parallel
-      const replacement = first.id === exa.providerID ? parallel : exa
+      const limited = first.id === ant.providerID ? ant : bluebird
+      const replacement = first.id === ant.providerID ? bluebird : ant
       const paused = yield* Deferred.make<void>()
       const resume = yield* Deferred.make<void>()
       const progress: WebSearch.ID[] = []
@@ -258,7 +258,7 @@ describe("WebSearch", () => {
 
   it.effect("fails promptly when all providers are cooling down without asking for a provider", () =>
     Effect.gen(function* () {
-      const providers = [yield* register("exa"), yield* register("parallel"), yield* register("tavily")]
+      const providers = [yield* register("ant"), yield* register("bluebird"), yield* register("condor")]
       const websearch = yield* WebSearch.Service
       yield* websearch.select("random")
       providers.forEach((provider) => {
@@ -276,7 +276,7 @@ describe("WebSearch", () => {
 
   it.effect("tries each provider only once per query even with a zero cooldown", () =>
     Effect.gen(function* () {
-      const providers = [yield* register("exa"), yield* register("parallel")]
+      const providers = [yield* register("ant"), yield* register("bluebird")]
       const websearch = yield* WebSearch.Service
       yield* websearch.select("random")
       providers.forEach((provider) => {
@@ -296,7 +296,7 @@ describe("WebSearch", () => {
   ].forEach(({ header, millis }) => {
     it.effect(`respects Retry-After ${JSON.stringify(header)} and recovers after cooldown`, () =>
       Effect.gen(function* () {
-        const provider = yield* register("exa")
+        const provider = yield* register("ant")
         const websearch = yield* WebSearch.Service
         yield* websearch.select("random")
         provider.failure.cause = TestWebSearch.httpError(429, header)
@@ -314,12 +314,12 @@ describe("WebSearch", () => {
 
   it.effect("does not rotate or cool down providers for other failures", () =>
     Effect.gen(function* () {
-      const exa = yield* register("exa")
-      const parallel = yield* register("parallel")
+      const ant = yield* register("ant")
+      const bluebird = yield* register("bluebird")
       const websearch = yield* WebSearch.Service
       yield* websearch.select("random")
       const first = yield* websearch.query({ query: "first" })
-      const provider = first.providerID === exa.providerID ? exa : parallel
+      const provider = first.providerID === ant.providerID ? ant : bluebird
       yield* Effect.forEach(
         [TestWebSearch.httpError(401), TestWebSearch.httpError(500), new Error("timeout")],
         (cause) =>
@@ -334,68 +334,68 @@ describe("WebSearch", () => {
       )
       provider.failure.cause = undefined
       expect((yield* websearch.query({ query: "recovered" })).providerID).toBe(first.providerID)
-      expect((first.providerID === exa.providerID ? parallel : exa).calls).toEqual([])
+      expect((first.providerID === ant.providerID ? bluebird : ant).calls).toEqual([])
     }),
   )
 
   it.effect("does not fail over fixed or explicitly requested providers", () =>
     Effect.gen(function* () {
-      const exa = yield* register("exa")
-      const parallel = yield* register("parallel")
+      const ant = yield* register("ant")
+      const bluebird = yield* register("bluebird")
       const websearch = yield* WebSearch.Service
-      exa.failure.cause = TestWebSearch.httpError()
-      yield* websearch.select(exa.providerID)
-      expect(yield* websearch.query({ query: "fixed" }).pipe(Effect.flip)).toMatchObject({ providerID: exa.providerID })
+      ant.failure.cause = TestWebSearch.httpError()
+      yield* websearch.select(ant.providerID)
+      expect(yield* websearch.query({ query: "fixed" }).pipe(Effect.flip)).toMatchObject({ providerID: ant.providerID })
       yield* websearch.select("random")
-      expect(yield* websearch.query({ query: "explicit", providerID: exa.providerID }).pipe(Effect.flip)).toMatchObject(
+      expect(yield* websearch.query({ query: "explicit", providerID: ant.providerID }).pipe(Effect.flip)).toMatchObject(
         {
-          providerID: exa.providerID,
+          providerID: ant.providerID,
         },
       )
-      expect(exa.calls).toHaveLength(2)
-      expect(parallel.calls).toEqual([])
+      expect(ant.calls).toHaveLength(2)
+      expect(bluebird.calls).toEqual([])
     }),
   )
 
   it.effect("reselects when the active provider is removed", () =>
     Effect.gen(function* () {
-      const exa = yield* register("exa")
+      const ant = yield* register("ant")
       const websearch = yield* WebSearch.Service
       yield* websearch.select("random")
-      expect((yield* websearch.query({ query: "first" })).providerID).toBe(exa.providerID)
-      const parallel = yield* register("parallel")
-      expect((yield* websearch.query({ query: "still sticky" })).providerID).toBe(exa.providerID)
-      yield* exa.dispose
-      expect((yield* websearch.query({ query: "removed" })).providerID).toBe(parallel.providerID)
+      expect((yield* websearch.query({ query: "first" })).providerID).toBe(ant.providerID)
+      const bluebird = yield* register("bluebird")
+      expect((yield* websearch.query({ query: "still sticky" })).providerID).toBe(ant.providerID)
+      yield* ant.dispose
+      expect((yield* websearch.query({ query: "removed" })).providerID).toBe(bluebird.providerID)
     }),
   )
 
   it.effect("uses updated registrations for the sticky provider", () =>
     Effect.gen(function* () {
-      const exa = yield* register("exa")
+      const ant = yield* register("ant")
       const websearch = yield* WebSearch.Service
       yield* websearch.select("random")
       expect((yield* websearch.query({ query: "original" })).results).toHaveLength(1)
       const updated = yield* websearch.transform((editor) =>
         editor.add({
-          id: exa.providerID,
-          name: "Updated Exa",
+          id: ant.providerID,
+          name: "Updated Ant",
           execute: () => Effect.succeed([]),
         }),
       )
-      expect(yield* websearch.default()).toEqual({ id: exa.providerID, name: "Updated Exa" })
+      expect(yield* websearch.default()).toEqual({ id: ant.providerID, name: "Updated Ant" })
       expect((yield* websearch.query({ query: "updated" })).results).toEqual([])
       yield* updated.dispose
       expect((yield* websearch.query({ query: "restored" })).results).toHaveLength(1)
-      expect(exa.calls).toEqual([{ query: "original" }, { query: "restored" }])
+      expect(ant.calls).toEqual([{ query: "original" }, { query: "restored" }])
     }),
   )
 
   it.effect("keeps independent session affinities across parallel initial and subsequent searches", () =>
     Effect.gen(function* () {
-      yield* register("exa")
-      yield* register("parallel")
-      yield* register("tavily")
+      yield* register("ant")
+      yield* register("bluebird")
+      yield* register("condor")
       const websearch = yield* WebSearch.Service
       yield* websearch.select("random")
       const results = yield* Effect.forEach(
@@ -421,47 +421,47 @@ describe("WebSearch", () => {
 
   it.effect("does not overwrite peer or Location affinity when a session switches providers", () =>
     Effect.gen(function* () {
-      const exa = yield* register("exa")
+      const ant = yield* register("ant")
       const websearch = yield* WebSearch.Service
       yield* websearch.select("random")
       yield* websearch.query({ query: "location" })
       yield* websearch.query({ query: "first" }, { sessionID: firstSession })
       yield* websearch.query({ query: "second" }, { sessionID: secondSession })
-      const parallel = yield* register("parallel")
-      exa.failure.cause = TestWebSearch.httpError()
+      const bluebird = yield* register("bluebird")
+      ant.failure.cause = TestWebSearch.httpError()
       expect((yield* websearch.query({ query: "switch" }, { sessionID: firstSession })).providerID).toBe(
-        parallel.providerID,
+        bluebird.providerID,
       )
-      // Even while Exa is cooling down, inspection must not reroute any caller.
-      expect((yield* websearch.default())?.id).toBe(exa.providerID)
-      exa.failure.cause = undefined
+      // Even while Ant is cooling down, inspection must not reroute any caller.
+      expect((yield* websearch.default())?.id).toBe(ant.providerID)
+      ant.failure.cause = undefined
       yield* TestClock.adjust("1 minute")
-      expect((yield* websearch.query({ query: "peer" }, { sessionID: secondSession })).providerID).toBe(exa.providerID)
-      expect((yield* websearch.query({ query: "location" })).providerID).toBe(exa.providerID)
+      expect((yield* websearch.query({ query: "peer" }, { sessionID: secondSession })).providerID).toBe(ant.providerID)
+      expect((yield* websearch.query({ query: "location" })).providerID).toBe(ant.providerID)
       expect((yield* websearch.query({ query: "sticky replacement" }, { sessionID: firstSession })).providerID).toBe(
-        parallel.providerID,
+        bluebird.providerID,
       )
     }),
   )
 
   it.effect("shares cooldowns without sending a peer back to the rate-limited provider", () =>
     Effect.gen(function* () {
-      const exa = yield* register("exa")
+      const ant = yield* register("ant")
       const websearch = yield* WebSearch.Service
       yield* websearch.select("random")
       yield* websearch.query({ query: "first" }, { sessionID: firstSession })
       yield* websearch.query({ query: "second" }, { sessionID: secondSession })
-      const parallel = yield* register("parallel")
-      exa.failure.cause = TestWebSearch.httpError(429, "120")
+      const bluebird = yield* register("bluebird")
+      ant.failure.cause = TestWebSearch.httpError(429, "120")
       yield* websearch.query({ query: "switch" }, { sessionID: firstSession })
       expect((yield* websearch.query({ query: "peer" }, { sessionID: secondSession })).providerID).toBe(
-        parallel.providerID,
+        bluebird.providerID,
       )
-      expect(exa.calls).toHaveLength(3)
-      exa.failure.cause = undefined
+      expect(ant.calls).toHaveLength(3)
+      ant.failure.cause = undefined
       yield* TestClock.adjust("2 minutes")
       expect((yield* websearch.query({ query: "sticky peer" }, { sessionID: secondSession })).providerID).toBe(
-        parallel.providerID,
+        bluebird.providerID,
       )
     }),
   )
@@ -476,8 +476,8 @@ describe("WebSearch", () => {
       const calls: string[] = []
       yield* websearch.transform((editor) =>
         editor.add({
-          id: WebSearch.ID.make("exa"),
-          name: "Exa",
+          id: WebSearch.ID.make("ant"),
+          name: "Ant",
           execute: (input) =>
             Effect.gen(function* () {
               if (input.query === "seed") return []
@@ -497,8 +497,8 @@ describe("WebSearch", () => {
       yield* websearch.query({ query: "seed" }, { sessionID: firstSession })
       const late = yield* websearch.query({ query: "late" }, { sessionID: firstSession }).pipe(Effect.forkChild)
       yield* Deferred.await(lateStarted)
-      yield* register("parallel")
-      yield* register("tavily")
+      yield* register("bluebird")
+      yield* register("condor")
       const pending = yield* Effect.all(
         Array.from({ length: 3 }, (_, index) =>
           websearch.query({ query: `fail-${index}` }, { sessionID: firstSession }),
@@ -509,9 +509,9 @@ describe("WebSearch", () => {
       yield* Deferred.succeed(failures, undefined)
       const results = yield* Fiber.join(pending)
       expect(new Set(results.map((result) => result.providerID)).size).toBe(1)
-      expect(results[0]?.providerID).not.toBe(WebSearch.ID.make("exa"))
+      expect(results[0]?.providerID).not.toBe(WebSearch.ID.make("ant"))
       yield* Deferred.succeed(lateRelease, undefined)
-      expect((yield* Fiber.join(late)).providerID).toBe(WebSearch.ID.make("exa"))
+      expect((yield* Fiber.join(late)).providerID).toBe(WebSearch.ID.make("ant"))
       expect((yield* websearch.query({ query: "later" }, { sessionID: firstSession })).providerID).toBe(
         results[0]?.providerID,
       )
@@ -520,27 +520,27 @@ describe("WebSearch", () => {
 
   it.effect("keeps fixed and explicit providers pinned with session context", () =>
     Effect.gen(function* () {
-      const exa = yield* register("exa")
-      const parallel = yield* register("parallel")
+      const ant = yield* register("ant")
+      const bluebird = yield* register("bluebird")
       const websearch = yield* WebSearch.Service
-      exa.failure.cause = TestWebSearch.httpError()
-      yield* websearch.select(exa.providerID)
+      ant.failure.cause = TestWebSearch.httpError()
+      yield* websearch.select(ant.providerID)
       expect(yield* websearch.query({ query: "fixed" }, { sessionID: firstSession }).pipe(Effect.flip)).toMatchObject({
-        providerID: exa.providerID,
+        providerID: ant.providerID,
       })
       yield* websearch.select("random")
       expect(
         yield* websearch
-          .query({ query: "explicit", providerID: exa.providerID }, { sessionID: firstSession })
+          .query({ query: "explicit", providerID: ant.providerID }, { sessionID: firstSession })
           .pipe(Effect.flip),
-      ).toMatchObject({ providerID: exa.providerID })
-      expect(parallel.calls).toEqual([])
+      ).toMatchObject({ providerID: ant.providerID })
+      expect(bluebird.calls).toEqual([])
     }),
   )
   ;["delete", "move"].forEach((operation) => {
     it.effect(`forgets affinity on session ${operation} without retaining it through an in-flight query`, () =>
       Effect.gen(function* () {
-        const exa = yield* register("exa")
+        const ant = yield* register("ant")
         const websearch = yield* WebSearch.Service
         const bus = yield* Bus.Service
         yield* websearch.select("random")
@@ -553,7 +553,7 @@ describe("WebSearch", () => {
             {
               sessionID: firstSession,
               onProvider: (provider) =>
-                provider.id === exa.providerID
+                provider.id === ant.providerID
                   ? Deferred.succeed(started, undefined).pipe(Effect.andThen(Deferred.await(release)))
                   : Effect.void,
             },
@@ -568,19 +568,19 @@ describe("WebSearch", () => {
               projectID: Project.ID.global,
             })
         yield* Effect.yieldNow
-        yield* exa.dispose
-        const parallel = yield* register("parallel")
+        yield* ant.dispose
+        const bluebird = yield* register("bluebird")
         expect((yield* websearch.query({ query: "new affinity" }, { sessionID: firstSession })).providerID).toBe(
-          parallel.providerID,
+          bluebird.providerID,
         )
-        yield* parallel.dispose
-        const tavily = yield* register("tavily")
-        exa.failure.cause = TestWebSearch.httpError()
+        yield* bluebird.dispose
+        const condor = yield* register("condor")
+        ant.failure.cause = TestWebSearch.httpError()
         yield* Deferred.succeed(release, undefined)
-        expect((yield* Fiber.join(pending)).providerID).toBe(tavily.providerID)
-        yield* register("parallel")
+        expect((yield* Fiber.join(pending)).providerID).toBe(condor.providerID)
+        yield* register("bluebird")
         expect((yield* websearch.query({ query: "still new affinity" }, { sessionID: firstSession })).providerID).toBe(
-          parallel.providerID,
+          bluebird.providerID,
         )
       }),
     )
@@ -588,7 +588,7 @@ describe("WebSearch", () => {
 
   it.effect("fails when web search is explicitly disabled", () =>
     Effect.gen(function* () {
-      yield* register("exa")
+      yield* register("ant")
       const websearch = yield* WebSearch.Service
       yield* websearch.transform((editor) => editor.default.set(false))
 
@@ -598,7 +598,7 @@ describe("WebSearch", () => {
 
   it.effect("falls back when the configured default is unavailable", () =>
     Effect.gen(function* () {
-      yield* register("exa")
+      yield* register("ant")
       const websearch = yield* WebSearch.Service
       yield* websearch.transform((editor) => editor.default.set(WebSearch.ID.make("missing")))
 
