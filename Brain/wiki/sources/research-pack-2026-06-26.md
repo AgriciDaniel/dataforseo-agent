@@ -130,7 +130,6 @@ confidence: evidence-based
 - [[cap-platform-architecture]]
 - [[cap-queue-priority-cost-model]]
 - [[cap-data-collection-methodology]]
-- [[dataforseo-vs-ahrefs-semrush-moz]]
 - [[dec-cost-control-strategy]]
 - [[cap-geo-ai-search-optimization]]
 - [[cap-mcp-server-integration]]
