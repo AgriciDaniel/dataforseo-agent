@@ -20,7 +20,7 @@ confidence: practitioner
 > The Google Ads volume source that feeds DataForSEO keyword data - and the "bucketing" problem DataForSEO's clickstream metric is designed to fix. Sits under [[index|DataForSEO Brain]] → [[index|Entities]].
 
 ## Overview
-Google Ads Keyword Planner (GKP) is the upstream search-volume source behind [[cap-keywords-data-api]]. DataForSEO's keyword index is "collected using Google Ads and Bing Ads services," so GKP is a primary lineage point. All major SEO tools - DataForSEO, [[dataforseo-vs-ahrefs-semrush-moz|Ahrefs]], [[dataforseo-vs-ahrefs-semrush-moz|Semrush]], [[dataforseo-vs-ahrefs-semrush-moz|Moz]] - model search volume from Google Ads "buckets," then refine differently. Understanding GKP's behavior explains both where DataForSEO's volume comes from and why a refinement layer exists.
+Google Ads Keyword Planner (GKP) is the upstream search-volume source behind [[cap-keywords-data-api]]. DataForSEO's keyword index is "collected using Google Ads and Bing Ads services," so GKP is a primary lineage point. All major SEO tools, DataForSEO included, model search volume from Google Ads "buckets," then refine differently. Understanding GKP's behavior explains both where DataForSEO's volume comes from and why a refinement layer exists.
 
 ## The bucketing problem
 - Keyword Planner returns ~80 logarithmically distributed repeated values: many distinct queries get collapsed into the same coarse bucket (e.g. a shared "1K-10K" band).

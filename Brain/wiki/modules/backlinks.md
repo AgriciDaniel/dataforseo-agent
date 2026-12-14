@@ -22,7 +22,7 @@ Link profiles from DataForSEO's continuously crawled backlink index for any doma
 - Scoring a list: bulk ranks, spam scores, backlink and referring-domain counts for up to 1000 targets in one call.
 
 ## Do not use when
-- The deliverable depends on the deepest possible link index (Ahrefs and Semrush report larger indexes); say so, see [[dataforseo-vs-ahrefs-semrush-moz]].
+- The deliverable depends on a deeper link index than DataForSEO's about 1.96T live backlinks; say so.
 
 ## Defaults
 - Bulk endpoints first to triage a list, then per-target endpoints for the shortlist.

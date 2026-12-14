@@ -8,7 +8,6 @@ created: 2026-06-26
 updated: 2026-11-06
 tags: [dataforseo, vendor, market, pricing]
 related:
-  - "[[dataforseo-vs-ahrefs-semrush-moz]]"
   - "[[cap-platform-architecture]]"
 prices_as_of: 2026-11-06
 confidence: practitioner
@@ -45,7 +44,7 @@ DataForSEO is a programmatic data provider, not a dashboard SaaS. It runs its ow
 - Homepage displays enterprise logos (Samsung, Amazon, Adobe, HubSpot, Oracle), though formal partner vs customer status is not specified. Treat the 750+ vs 10,000+ figures as different marketing snapshots.
 
 ## When to use / how it fits
-- Default choice for engineering-led teams where data-acquisition cost is a margin line item, per [[dataforseo-vs-ahrefs-semrush-moz]].
+- Default choice for engineering-led teams where data-acquisition cost is a margin line item.
 - Feeds every workflow in this brain, from [[keyword-research]] to [[cost-optimized-pipeline]].
 - Job-to-module routing lives in [[which-api-for-which-job]].
 
@@ -53,8 +52,8 @@ DataForSEO is a programmatic data provider, not a dashboard SaaS. It runs its ow
 - No native dashboard: returns raw JSON, requiring engineering or a no-code layer (n8n, Sheets, Looker) to be usable.
 - Default plain search volume mirrors Google Keyword Planner averages unless you opt into the clickstream-refined endpoint (`use_clickstream`).
 - Cost-control footguns: accidental Live-queue usage costs ~3.3x the Standard batch rate; the learning curve is real ([[dec-cost-control-strategy]]).
-- Backlink/keyword index is smaller than [[dataforseo-vs-ahrefs-semrush-moz|Ahrefs]] (~35T) and [[dataforseo-vs-ahrefs-semrush-moz|Semrush]] (~43T); link-depth-critical agencies still favor Ahrefs.
-- Not a fit for tiny volume, non-technical teams, or per-user latency budgets ([[when-not-to-use-dataforseo]]).
+- Backlink index is about 1.96T live links; confirm depth fits link-led deliverables.
+- Not a fit for tiny volume, non-technical teams, or per-user latency budgets.
 
 ## Related
 - [[index]]
@@ -63,7 +62,6 @@ DataForSEO is a programmatic data provider, not a dashboard SaaS. It runs its ow
 - [[cap-platform-architecture]]
 - [[cap-queue-priority-cost-model]]
 - [[which-api-for-which-job]]
-- [[dataforseo-vs-ahrefs-semrush-moz]]
 - [[dec-cost-control-strategy]]
 
 ## Sources
@@ -72,4 +70,3 @@ DataForSEO is a programmatic data provider, not a dashboard SaaS. It runs its ow
 - DataForSEO - Backlinks API - https://dataforseo.com/apis/backlinks-api - retrieved 2026-06-26
 - DataForSEO - SERP API Pricing - https://dataforseo.com/apis/serp-api/pricing - retrieved 2026-06-26
 - G2 - DataForSEO Reviews - https://www.g2.com/products/dataforseo/reviews - retrieved 2026-06-26
-- NextGrowth - DataForSEO vs Ahrefs vs Semrush (2026) - https://nextgrowth.ai/dataforseo-vs-ahrefs-vs-semrush/ - retrieved 2026-06-26
