@@ -67,7 +67,7 @@ Less suitable when you need a UI, have tiny volume, or lack engineering. Agents 
 - Mechanics live in [[index|Concepts]]; surfaces in [[index|Platforms]];
   the vendor and upstream data sources in [[index|Entities]].
 - End-to-end recipes are in [[index|Flows]]; the judgment calls in [[index|Decisions]].
-- Every claim traces to [[research-pack-2026-06-26|the research pack]] (92 dated citations).
+- Every claim traces to [[research-pack-2026-06-26|the research pack]] (90 dated citations).
 - Operator status: [[coverage|Dashboard]] · [[hot|Hot]].
 
 ## Sources

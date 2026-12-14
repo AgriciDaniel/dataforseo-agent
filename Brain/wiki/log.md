@@ -19,7 +19,7 @@ Removed the notes that compared DataForSEO with other SEO data vendors or pointe
 - **Deleted:** the vendor comparison decision and the when-not-to-use decision.
 - **Reworded:** index-size and pricing lines in [[ent-dataforseo]], [[cap-backlinks-api]], [[cap-backlinks-bulk-metrics]], [[cap-data-collection-methodology]], [[ent-clickstream-data]], [[ent-google-ads-keyword-planner]], [[dec-cost-control-strategy]], [[overview]] and the [[backlinks]] module now describe DataForSEO on its own terms (about 1.96T live backlinks, pay-as-you-go).
 - **Scope:** [[Corpus Scope Policy]] now lists vendor comparisons as out of scope. [[index]], the platform map canvas and the page registry no longer list the removed notes.
-- **Research pack:** removed 12 uncited sources about other SEO data vendors; [[research-pack-2026-06-26]] now holds 92 dated citations.
+- **Research pack:** removed 14 uncited sources about other SEO data vendors; [[research-pack-2026-06-26]] now holds 90 dated citations.
 
 ## 2026-11-06 - Restructured into the agent layout
 Approved by the lead (dataforseo-agent-42) to match the `tools/bridge.py` contract.

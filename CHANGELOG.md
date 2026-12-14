@@ -15,7 +15,7 @@ All notable changes to DataForSEO Agent. Versions follow `tools/VERSION`.
 ### Changed
 - Brain: the remaining notes and the Backlinks module describe DataForSEO on its own terms (about
   1.96T live backlinks, pay-as-you-go pricing) without third-party price comparisons.
-- Brain: the research pack drops 12 uncited sources about other SEO data vendors and now holds 92
+- Brain: the research pack drops 14 uncited sources about other SEO data vendors and now holds 90
   dated citations. SKILL.md and the product boundaries say the Brain does not cover or compare
   other SEO tools.
 - Brain: the live test harness demo for Labs domain_intersection now uses searchengineland.com as
