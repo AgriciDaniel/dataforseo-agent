@@ -468,7 +468,10 @@ describe("WebSearchTool registration", () => {
         [
           { status: 403, message: "Web search request failed (HTTP 403)" },
           { status: 429, message: "Web search rate limited (HTTP 429)" },
-          { status: 401, message: "Web search authentication failed (HTTP 401)" },
+          {
+            status: 401,
+            message: "Web search authentication failed (HTTP 401): add or check the provider API key with /connect",
+          },
         ],
         ({ status, message }, index) =>
           Effect.gen(function* () {
