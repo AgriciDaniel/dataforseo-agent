@@ -14,8 +14,7 @@ import { Session } from "@dataforseo-agent/core/session"
 import { Credential } from "@dataforseo-agent/core/credential"
 import { ConfigIntegration } from "@dataforseo-agent/core/config/integration"
 import { WebSearch } from "@dataforseo-agent/core/websearch"
-import { WebSearchExa } from "@dataforseo-agent/core/plugin/websearch/exa"
-import { WebSearchTinyFish } from "@dataforseo-agent/core/plugin/websearch/tinyfish"
+import { WebSearchFirecrawl } from "@dataforseo-agent/core/plugin/websearch/firecrawl"
 import { Effect, Schema } from "effect"
 import { FetchHttpClient } from "effect/http"
 import { waitUntil } from "../lib/eventually"
@@ -319,20 +318,19 @@ describe("integration policy", () => {
     Effect.gen(function* () {
       const websearch = yield* WebSearch.Service
       const host = yield* PluginHost.make(yield* Plugin.Service, "test")
-      // TinyFish needs no API key, so it is offered until a policy removes it.
-      yield* Effect.all([WebSearchExa.Plugin.effect(host), WebSearchTinyFish.Plugin.effect(host)]).pipe(
-        Effect.provide(FetchHttpClient.layer),
-      )
-      yield* host.websearch.transform((editor) =>
-        editor.add({ id: WebSearch.ID.make("acme-search"), name: "Acme Search", execute: () => Effect.succeed([]) }),
-      )
+      // Built-in providers are offered without an API key until a policy removes them.
+      yield* WebSearchFirecrawl.Plugin.effect(host).pipe(Effect.provide(FetchHttpClient.layer))
+      yield* host.websearch.transform((editor) => {
+        editor.add({ id: WebSearch.ID.make("acme-search"), name: "Acme Search", execute: () => Effect.succeed([]) })
+        editor.add({ id: WebSearch.ID.make("other-search"), name: "Other Search", execute: () => Effect.succeed([]) })
+      })
       yield* addPlugin([
         document(
           { action: "websearch.use", resource: "*", effect: "deny" },
-          { action: "websearch.use", resource: "exa", effect: "allow" },
+          { action: "websearch.use", resource: "acme-search", effect: "allow" },
         ),
       ])
-      expect((yield* websearch.providers()).map((item): string => item.id)).toEqual(["exa"])
+      expect((yield* websearch.providers()).map((item): string => item.id)).toEqual(["acme-search"])
     }),
   )
 
