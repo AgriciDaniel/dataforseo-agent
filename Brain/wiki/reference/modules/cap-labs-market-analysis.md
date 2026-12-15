@@ -47,7 +47,7 @@ This Labs family shifts the unit of analysis from one keyword or domain to a who
 Category results carry `categories` (arrays of integer category ids) and the `metrics.<type>.*` block where `<type>` is `organic`, `paid`, `featured_snippet`, or `local_pack`, including `metrics.organic.count` and `metrics.organic.etv`. Keyword-bearing endpoints (top_searches, keywords_for_categories) add `keyword`, `keyword_info.search_volume`, `keyword_info.competition`, and `keyword_info.cpc`. Standard envelope fields `total_count`, `items_count`, `location_code`, and `language_code` accompany every result. The `categories` reference returns `category_code`, `category_name`, and `category_code_parent` for a roughly 3000-node hierarchy.
 
 ## Cost & method notes
-- All analysis endpoints are Live; per-request billing. Labs Google endpoints cost $0.012 per task + $0.00012 per item, doubled with `include_clickstream_data` (catalog, 2026-11-06); the `categories` reference endpoint is free.
+- All analysis endpoints are Live; per-request billing. Most Labs Google endpoints cost $0.012 per task + $0.00012 per item, doubled with `include_clickstream_data`; `domain_metrics_by_categories` costs $0.12 + $0.0012 per domain (pricing page, 2026-12-15); the `categories` reference endpoint is free.
 - `include_clickstream_data: true` doubles the request cost where supported.
 - Pre-indexed Labs data is cheaper than live [[cap-keywords-data-api]] or [[cap-serp-api]] calls; see [[dec-labs-vs-live-apis]].
 

@@ -39,7 +39,7 @@ Every module has a capability concept note, raw endpoint docs, and (where access
 | Cheapest | OnPage instant_pages | $0.00015 per page |
 | Cheap | DataForSEO Labs | $0.012 per task + $0.00012 per item |
 | Cheap | SERP Live Advanced (depth 10) | $0.002 |
-| Medium | Content Analysis | $0.024 per task + $0.000036 per row |
+| Medium | Content Analysis | $0.024 per task (Search and the trend endpoints add $0.000036 per row) |
 | Higher | Keywords Data Google Ads ([[ent-google-ads-keyword-planner]]) | $0.06 Standard, $0.09 Live per task |
 | Higher | Whois overview | $0.12 per task + $0.0012 per item |
 | Highest | Clickstream DataForSEO Search Volume ([[ent-clickstream-data]]) | $0.18 per task |
