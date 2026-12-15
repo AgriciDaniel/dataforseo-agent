@@ -50,7 +50,7 @@ Bing Ads (`/v3/keywords_data/bing/`):
 Per-keyword results return `keyword`, `search_volume`, `competition` (Google: LOW/MEDIUM/HIGH; Bing: float 0.1/0.5/0.9), `competition_index` (0-100, Google), `cpc`, `low_top_of_page_bid` and `high_top_of_page_bid` (Google), and `monthly_searches[]` (year, month, search_volume). Google keywords_for_site adds `keyword_annotations`. Bing audience_estimation returns range objects (est_audience_size, est_clicks, est_spend, suggested_bid, suggested_budget).
 
 ## Cost & method notes
-- Charged per request regardless of keyword count: the price for 1 or 1,000 keywords is the same. Google Ads and Bing Ads endpoints cost $0.06 per task in the Standard queue and $0.09 Live (catalog, 2026-11-06).
+- Charged per request regardless of keyword count: a task costs the same whether it holds one keyword or the maximum. Google Ads and Bing Ads endpoints cost $0.06 per task in the Standard queue and $0.09 Live (pricing page, 2026-12-15). A Google Ads task holds up to 1,000 keywords; DataForSEO's Bing Ads example works out at 200 per task.
 - Standard queue is cheaper than Live for bulk jobs. See [[cap-task-vs-live-execution]] and [[cap-queue-priority-cost-model]].
 
 ## When to use / how it fits

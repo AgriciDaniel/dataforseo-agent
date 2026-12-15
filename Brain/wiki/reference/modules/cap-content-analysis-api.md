@@ -47,9 +47,9 @@ This module is brand-mention and sentiment intelligence over a pre-built citatio
 Search returns `total_count`, `items_count`, `offset_token`, and per-citation `type`, `url`, `domain`, `main_domain`, `url_rank`, `domain_rank`, `content_info.title`, `content_info.snippet`, `content_info.sentiment_connotations`, `content_info.connotation_types`, `content_info.rating`, `page_category`, and `fetch_time`. The sentiment object holds `anger`, `happiness`, `love`, `sadness`, `share`, and `fun`; the connotation object holds `positive`, `negative`, and `neutral`. Aggregate endpoints add `top_domains`, `text_categories`, `page_categories`, `page_types`, `countries`, and `languages`; rating distribution adds bucketed `rating_distribution`; trends add a `date` series.
 
 ## Cost & method notes
-- All analysis endpoints are Live; per-request billing. All Content Analysis endpoints cost $0.024 per task + $0.000036 per row (catalog, 2026-11-06).
+- All analysis endpoints are Live. Search, Phrase Trends and Category Trends cost $0.024 per task + $0.000036 per row; Summary, Sentiment Analysis and Rating Distribution cost a flat $0.024 per task (pricing page, 2026-12-15).
 - The `categories`, `filters`, and `id_list` helpers are free.
-- Because the corpus is pre-indexed, costs are flat per request rather than per result; see [[cap-queue-priority-cost-model]].
+- The corpus is pre-indexed, so calls cost far less than a live crawl; see [[cap-queue-priority-cost-model]].
 
 ## When to use / how it fits
 Use Content Analysis to gauge how a brand, product, or topic is talked about and where the content gaps are. It feeds the sentiment step of [[content-brief]] and complements review intelligence in [[cap-business-data-api]] and [[plat-review-platforms]]. Its category taxonomy mirrors [[cap-labs-market-analysis]], so the two pair well for demand-plus-sentiment mapping. Route jobs via [[which-api-for-which-job]].

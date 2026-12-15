@@ -26,9 +26,9 @@ DataForSEO is pay-as-you-go: you deposit funds ($50 minimum) and are billed per 
 ## What it covers
 - Pricing model: pay-as-you-go, $50 minimum deposit, new accounts get a $1 free credit usable for an unlimited period; "Your account will be billed only for setting a task."
 - Priority levels (Standard only): Normal `1` = lower cost, slower; High `2` = faster, higher cost.
-- Per-result vs per-request billing: many endpoints bill per block of results (e.g. Google Shopping products billed "for every 40 results"; reviews/sellers "every 10 items"; App Store reviews per 50, Play reviews per 150).
+- Per-result vs per-request billing: many endpoints bill per block of results (e.g. Google Shopping products billed "for every 40 results"; reviews/sellers "every 10 items"; App Store reviews per 25, Play reviews per 150).
 - The `cost` field on the envelope and per-task `cost` for spend attribution.
-- Depth tuning: base price covers the first 10 results; raising `depth` "doubles the price for every extra 100 results" (directional, verify on invoice).
+- Depth tuning: base price covers the first 10 results; on most SERP endpoints each extra 10 results adds one more base price, so `depth` 100 costs 10 times the base (pricing page, 2026-12-15). Google Maps is billed per 100 results.
 
 ## Key parameters / inputs
 - `priority`: 1 or 2 (Standard).
@@ -51,13 +51,13 @@ This model is the basis of every spend decision: [[dec-cost-control-strategy]], 
 ## Gotchas / limits
 - Accidental Live usage costs ~3.3x the Standard batch rate - a common cost footgun.
 - Insufficient balance → status 40200/40210; daily cost limit exceeded → 40203. See [[cap-status-error-codes]].
-- The "doubles per extra 100 results" depth multiplier wording was only partially exposed; treat as directional.
+- Depth multiplier: on SERP endpoints, one extra base price per extra 10 results; confirm with the `cost` field.
 - Some endpoints have flat-plus-per-item pricing (e.g. Business Listings Live: $0.012/task + $0.00036/item, capped 1000 items/request). See [[cap-business-data-api]].
 
 - "Your account will be billed only for setting a task"; Standard results are re-collectable free for 30 days. See [[cap-account-usage-userdata]].
 - Turnaround estimates: Standard Normal ~5 min, Standard High ~1 min, Live ~6 sec (some endpoints ~2 sec real-time).
 - Merchant Amazon ASIN pricing: Standard $0.0015/product, Priority $0.003, Live $0.005. See [[cap-merchant-api]].
-- App Data reviews bill per block (Google Play per 150 reviews, Apple App Store per 50 reviews). See [[cap-app-data-api]].
+- App Data reviews bill per block (Google Play per 150 reviews, Apple App Store per 25 reviews). See [[cap-app-data-api]].
 - Databases cost depends on dataset size and location; refreshed datasets are 50% of standard price. See [[cap-databases]].
 - At scale, use the Standard queue plus webhooks: Normal priority is cheapest, High priority when turnaround matters. See [[cap-webhooks-pingback-postback]].
 

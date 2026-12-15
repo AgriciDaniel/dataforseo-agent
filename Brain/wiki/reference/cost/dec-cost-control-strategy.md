@@ -27,7 +27,7 @@ DataForSEO's PAYG model makes spend a direct function of how you call it. The sa
 2. Labs/Databases over live SERP for non-fresh data. Labs queries a pre-computed DB (not a scraper); basic Labs endpoints cost $0.012/task + $0.00012/item. Rule of thumb: if the query does not need the last 24-48h, serve it from Labs ([[dec-labs-vs-live-apis]]).
 3. Bulk endpoints + 100-task batching. Bulk Keyword Difficulty (≤1,000 keywords) and Bulk Traffic Estimation (≤1,000 domains) return many results per billable task; up to 100 tasks per `task_post` (one HTTP call) slashes overhead ([[cap-backlinks-bulk-metrics]]).
 4. Webhooks over polling. `postback_url`/`pingback_url` "eliminates constant polling of the Tasks Ready endpoint, reducing API calls and associated costs" ([[cap-webhooks-pingback-postback]]).
-5. Tune `depth`. Base price covers the first 10 results; raising `depth` ~doubles price per extra 100 results - request only what you need.
+5. Tune `depth`. Base price covers the first 10 results; on SERP endpoints every extra 10 results adds one base price, so request only what you need.
 6. Build in the free sandbox. Switch host to `sandbox.dataforseo.com`: "Your account will not be charged for using Sandbox endpoints." Production-identical structure, including webhook testing ([[cap-sandbox-testing]]). New accounts also get $1 free credit on real endpoints.
 7. Watch `user_data` + daily cost limits. `GET /v3/appendix/user_data` returns `money.balance`, `money.limits`, and spend statistics; daily cost caps surface as error 40203. The endpoint is rate-limited to 6 calls/minute - poll sparingly ([[cap-account-usage-userdata]]).
 
