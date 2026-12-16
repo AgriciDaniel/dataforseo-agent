@@ -4,7 +4,7 @@ title: "Which API for which job"
 domain: dataforseo
 status: stable
 created: 2026-06-26
-updated: 2026-11-06
+updated: 2026-12-16
 tags: [dataforseo, routing, router]
 confidence: practitioner
 ---
@@ -16,7 +16,7 @@ Read this first. Pick the row, hand the job to that module's agent, and get the 
 | Job | Module | Start with | Notes |
 |---|---|---|---|
 | Current rankings / SERP features for a keyword | serp | `/v3/serp/google/organic/task_post` (queue) or `/v3/serp/google/organic/live/advanced` | `advanced` for features and AI Overview |
-| Google AI Mode answer | serp | `/v3/serp/google/ai_mode/live/advanced` | higher price tier than organic |
+| Google AI Mode answer | serp | `/v3/serp/google/ai_mode/live/advanced` | separate pricing, unaffected by the 21 December 2026 change to [[cap-serp-api]] |
 | Local pack / map rankings by location | serp | `/v3/serp/google/maps/live/advanced`, `/v3/serp/google/local_finder/live/advanced` | use `location_coordinate` |
 | YouTube results, video info, comments, subtitles | serp | `/v3/serp/youtube/organic/live/advanced` | `block_depth` controls volume |
 | Search volume, CPC, bids (ground truth) | keywords-data | `/v3/keywords_data/google_ads/search_volume/live` (or `task_post`) | 12/min Live limit; one task covers up to 1000 keywords |

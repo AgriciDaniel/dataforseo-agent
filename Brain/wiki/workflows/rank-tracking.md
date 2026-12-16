@@ -7,7 +7,7 @@ modules: [serp]
 domain: dataforseo
 status: stable
 created: 2026-06-26
-updated: 2026-11-06
+updated: 2026-12-16
 tags: [dataforseo, workflow, skill]
 confidence: practitioner
 ---
@@ -43,7 +43,7 @@ A defined tracking set is created or refreshed: each row is a `keyword` plus a `
 8. Poll `user_data` sparingly (limit 6/min) to watch `money.balance` and avoid the daily cost cap (error 40203).
 
 ## Cost estimate
-Notation: `task(x)` is the catalog per-task (or per-request, per-SERP) price of endpoint x for the chosen mode; `item(x)` is its per-item or per-row price. Read both from the catalog at run time.
+Notation: `task(x)` is the catalog per-task (or per-request, per-SERP) price of endpoint x for the chosen mode; `item(x)` is its per-item or per-row price. Read both from the catalog at run time. For Google Organic, include one extra base page per task by default from 21 December 2026 if the catalog rate excludes it. See [[cap-serp-api]].
 
 K = tracked keyword rows (keyword x location x device), R = runs per month.
 - Per run: K x task(`/v3/serp/google/organic/task_post`) at the chosen priority. Depth beyond the base block adds blocks; special operators multiply by 5.
@@ -51,9 +51,9 @@ K = tracked keyword rows (keyword x location x device), R = runs per month.
 - Compare against K x task(`/v3/serp/google/organic/live/advanced`) to show the Live premium; recommend Live only for ad-hoc checks.
 - Cadence: daily for priority terms, weekly for the long tail.
 
-Cheapest mode: Standard queue (`task_post`, $0.0006 per SERP); Priority $0.0012; Live $0.002 only for ad hoc checks.
+Use Standard Normal when you can wait. For 10 Google Organic results, Standard Normal, Standard High and Live cost $0.0006, $0.0012 and $0.002 through 20 December 2026. From 21 December 2026 the defaults are $0.0012, $0.0024 and $0.004 respectively. See [[cap-serp-api]].
 
-Typical run (100 keywords daily for 30 days, Standard queue): 100 x 30 x $0.0006 = $1.80 (list prices from `research/endpoints.json`, checked 2026-11-06).
+Typical run (100 keywords daily for 30 days, Standard Normal, Google Organic depth 10): 3,000 x $0.0006 = $1.80 through 20 December 2026. From 21 December 2026 the default is 3,000 x $0.0012 = $3.60. See [[cap-serp-api]].
 
 ## Output
 A position time-series table (keyword, location, device, date, rank_absolute, rank_group, url, SERP-feature flags) feeding rank-trend charts, win/loss alerts, share-of-voice rollups, and SERP-feature monitoring. Pairs naturally with [[competitor-gap-analysis]] and [[content-brief]].

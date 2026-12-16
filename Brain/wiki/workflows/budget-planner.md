@@ -8,7 +8,7 @@ domain: dataforseo
 status: stable
 confidence: practitioner
 created: 2026-11-06
-updated: 2026-11-07
+updated: 2026-12-16
 tags: [dataforseo, workflow, skill]
 ---
 
@@ -43,7 +43,7 @@ Free: `user_data` and the catalog only.
 
 Cheapest mode: not applicable; the planner itself spends nothing.
 
-Typical run (pricing a 100 keyword daily rank tracker for 30 days, Standard queue): 100 x 30 x $0.0006 = $1.80 against $6.00 in Live (list prices from `research/endpoints.json`, checked 2026-11-06).
+Typical run (100 keywords daily for 30 days, Google Organic depth 10): 3,000 x $0.0006 = $1.80 Standard Normal or $6 Live through 20 December 2026. From 21 December 2026 the default is 3,000 x $0.0012 = $3.60 Standard Normal or $12 Live. See [[cap-serp-api]].
 
 ## Output
 A priced plan: one row per step, totals per run, per month and overall, the cheaper alternative with its saving, and whether the balance covers it.
@@ -59,7 +59,7 @@ A priced plan: one row per step, totals per run, per month and overall, the chea
 - Whether the balance and the session budget cover it, and what to top up if not.
 - Which steps carry most of the cost and the one change that saves the most.
 - That these are list prices and the billed `tasks[].cost` will show the real figure.
-- A quote spends nothing. If the user then wants to run it, make the calls: the app's request prompt is the approval ([[budget-gates]]). Without a prompt, end with "Run it for $X?", for example "Run it for $1.80?".
+- A quote spends nothing. If the user then wants to run it, make the calls: the app's request prompt is the approval ([[budget-gates]]). Without a prompt, end with "Run it for $X?", using the total for the run date.
 - Close with the billed cost (sum of `tasks[].cost`) next to the estimate; for sandbox runs say the data is dummy.
 
 ## Pitfalls

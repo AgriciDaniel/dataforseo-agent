@@ -8,7 +8,7 @@ domain: dataforseo
 status: stable
 confidence: practitioner
 created: 2026-11-06
-updated: 2026-11-06
+updated: 2026-12-16
 tags: [dataforseo, workflow, skill]
 ---
 
@@ -41,13 +41,13 @@ A brand wants to know its presence in Google's generative answers for its money 
 Notation: `task(x)` is the catalog per-task (or per-request, per-SERP, per-block) price of endpoint x for the chosen mode; `item(x)` is its per-item or per-row price. Read both from the catalog at run time.
 
 K = keywords, R = runs per month.
-- AI Overview: K x R x task(`google/organic/task_post`) x 2 (the async AI Overview add-on costs one extra base price).
+- AI Overview: K x R x task(`google/organic/task_post`) x 2 base pages through 20 December 2026 (including one for AI Overview). From 21 December 2026 use 3 base pages by default, including one for poisoned results.
 - AI Mode: K_m x R x task(`google/ai_mode/live/advanced`) for the subset K_m that needs it.
 - Optional mentions: task(`search_mentions`) + item(`search_mentions`) x rows.
 
-Cheapest mode: Standard queue for both: organic `task_post` ($0.0006, doubled by the AI Overview add-on) and `serp/google/ai_mode/task_post` ($0.0012) instead of AI Mode Live ($0.004).
+Cheapest mode: Standard queue for both: organic `task_post` (AI Overview adds $0.0006 per task, see [[cap-serp-api]]) and `serp/google/ai_mode/task_post` ($0.0012) instead of AI Mode Live ($0.004).
 
-Typical run (50 keywords with AI Overview weekly plus 10 keywords in AI Mode weekly, Standard queue, one month): 50 x 4 x 2 x $0.0006 + 10 x 4 x $0.0012 = $0.288 (list prices from `research/endpoints.json`, checked 2026-11-06).
+Typical run (50 Organic checks with AI Overview and 10 AI Mode checks weekly for four weeks, Standard Normal, Google Organic depth 10): 200 x $0.0012 + 40 x $0.0012 = $0.288 through 20 December 2026. From 21 December 2026 the default is 200 x $0.0018 + 40 x $0.0012 = $0.408. See [[cap-serp-api]].
 
 ## Output
 Per keyword and run: AI Overview present or not, sources cited, whether the brand is cited, and the same for AI Mode; trend over runs.
@@ -66,7 +66,7 @@ Per keyword and run: AI Overview present or not, sources cited, whether the bran
 
 ## Pitfalls
 - AI Overview does not appear for every query or every run; track presence rate, not just citations.
-- AI Mode is a separate, higher price tier; sample it rather than running every keyword.
+- AI Mode has separate pricing. Sample it for the keywords you need.
 - LLM Mentions `google` data covers AI Overview, not AI Mode.
 
 Related: [[serp]] · [[ai-optimization]] · [[ai-visibility-tracking]]

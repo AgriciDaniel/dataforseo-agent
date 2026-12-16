@@ -7,7 +7,7 @@ modules: [serp, labs, backlinks, onpage]
 domain: dataforseo
 status: stable
 created: 2026-06-26
-updated: 2026-11-06
+updated: 2026-12-16
 tags: [dataforseo, workflow, skill]
 confidence: practitioner
 ---
@@ -36,7 +36,7 @@ Any production integration that will run at volume, or any existing pipeline who
 1. Build in the sandbox: switch the host to `sandbox.dataforseo.com/v3/`. Responses are dummy data with production-identical structure and are free, so you validate request shape, parsing, and webhook handling for free (rate limits and the 100-task POST cap still apply). New accounts also get a $1 trial credit for real endpoints.
 2. Route by freshness: if a query does not need the last 24-48h of fresh SERP data, serve it from Labs/Databases, not live SERP. Labs queries a pre-computed index (8B+ keywords) so per-query cost is far lower; one Labs call can return up to 1,000 items, so per item it is far cheaper than live SERP.
 3. Batch and bulk: use bulk endpoints that return many results per billed task (Labs Bulk Keyword Difficulty and Bulk Traffic Estimation handle up to 1,000 items; Backlinks Bulk Spam Score up to 1,000 targets). For task endpoints, send up to 100 tasks per `task_post` (one billed task each, one HTTP call): batching multiplies throughput under the per-minute call limit.
-4. Prefer Standard over Live: Standard queue (priority 1) is the cheapest mode. For Google Organic, Live costs about 3.3x the Standard queue and Priority about 2x (check current tiers in the catalog). Reserve Live for genuinely real-time needs; use Priority queue for large-scale collection.
+4. Prefer Standard Normal unless you need results immediately. For 10 Google Organic results, Standard Normal, Standard High and Live cost $0.0006, $0.0012 and $0.002 through 20 December 2026. From 21 December 2026 the defaults are $0.0012, $0.0024 and $0.004 respectively. See [[cap-serp-api]].
 5. Collect via webhooks: set `postback_url` (gzip results) or `pingback_url` (id then `task_get`) to eliminate constant `tasks_ready` polling. Official guidance: pingbacks/postbacks let you work past 1,000 tasks/min and 100,000 tasks/day. Use `webhook_resend` (up to 100 ids, no double charge) to recover misses.
 6. Tune depth and options: keep SERP `depth` at the default 10 (each extra 10 results adds one base price); avoid `include_clickstream_data: true` (doubles Labs cost) and OnPage extras (`enable_javascript`, `load_resources`) unless required.
 7. Monitor spend: poll `user_data` sparingly (limit 6/min) for `money.balance`, `money.limits`, and `rates.statistics`; set a daily cost limit so runaway jobs hit error 40203 instead of draining the balance.
@@ -50,7 +50,7 @@ For each step of the pipeline: calls x task(x) + items x item(x) + add-ons, for 
 
 Cheapest mode: Standard queue over Live, Labs over live SERP, bulk over per target, 100 tasks per POST, free `tasks_ready` and `task_get`.
 
-Typical run (10,000 keywords weekly: SERP Live $80.00 a month, Standard queue): 4 x 10000 x $0.0006 = $24.00 (list prices from `research/endpoints.json`, checked 2026-11-06).
+Typical run (10,000 keywords weekly for four weeks, Google Organic depth 10): 40,000 x $0.0006 = $24 Standard Normal or $80 Live through 20 December 2026. From 21 December 2026 the default is 40,000 x $0.0012 = $48 Standard Normal or $160 Live. See [[cap-serp-api]].
 
 ## Output
 A pipeline that delivers the same data at materially lower spend: a sandbox-validated integration, a Labs-first routing rule, bulk/batched requests, Standard+webhook collection at scale, and an active spend monitor with a daily cap.

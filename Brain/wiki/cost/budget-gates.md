@@ -4,7 +4,7 @@ title: "Budget gates"
 domain: dataforseo
 status: stable
 created: 2026-11-06
-updated: 2026-11-07
+updated: 2026-12-16
 tags: [dataforseo, cost, approval, safety]
 confidence: practitioner
 ---
@@ -19,7 +19,7 @@ MCP server, whose `api_request` tool has no cost check of its own ([[mcp]], [[co
 
 1. **Estimate.** Build the exact request list first: endpoint path, mode (Live, Standard queue, Priority
    queue), number of tasks, and every parameter that changes the bill (`depth`, `limit`, `max_crawl_pages`,
-   `calculate_rectangles`, `load_async_ai_overview`, `people_also_ask_click_depth`, `include_clickstream_data`,
+   `resolve_poisoned_results`, `calculate_rectangles`, `load_async_ai_overview`, `people_also_ask_click_depth`, `include_clickstream_data`,
    search operators in the keyword). Price each request from the catalog (`research/endpoints.json`,
    field `price`), never from memory.
 2. **Show the arithmetic.** One line per request group, then a total. Use the worst case the user could be
@@ -45,15 +45,15 @@ for `serp/google/organic/task_post` in the Standard queue (one SERP of 10 result
 
 | Line | Arithmetic |
 |---|---|
-| `serp/google/organic/task_post`, depth 20 | 50 tasks x 2 SERPs x `P` |
+| `serp/google/organic/task_post`, depth 20 | 50 tasks x (2 pages + one if resolution is on) x `P` |
 | `tasks_ready` and `task_get/advanced` | free |
-| **Total** | **100 x `P`**, shown in USD |
+| **Total** | 100 x `P` through 20 December 2026, 150 x `P` by default from 21 December 2026 |
 
-With `P` = $0.0006 the total is $0.06, and the estimate ends: Maximum $0.06. Approve it in the prompt.
+At $0.0006 per base page, budget $0.06 through 20 December 2026 or $0.09 by default from 21 December 2026. See [[cap-serp-api]].
 
 Depth bills one more base price per extra 10 results, and `calculate_rectangles` or
 `load_async_ai_overview` each add one base price per task, so adding pixel rankings here makes it
-150 x `P`. Live uses the Live tier price instead of `P`.
+150 x `P` before the change or 200 x `P` with resolution on. Live uses the Live tier price instead of `P`.
 
 Two-part prices (per task plus per row or item) multiply out as task price + `limit` x row price, per
 request, using the `limit` you send. That is the maximum: rows are billed as returned, so fewer rows cost

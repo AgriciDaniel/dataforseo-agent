@@ -25,7 +25,7 @@ deprecation notes, and confidence.
 ## Throughput and retention
 | Item | Current value | URL | Retrieved | Confidence |
 |---|---|---|---:|---|
-| Rate limit | 2000 API calls per minute | https://docs.dataforseo.com/v3/appendix/errors/ | 2026-06-26 | high |
+| Rate limit | 10,000 API calls per minute, up to 100 tasks per POST. Endpoint limits still apply. | https://docs.dataforseo.com/v3/appendix/errors/ | 2026-12-16 | high |
 | Simultaneous requests | 30 | https://docs.dataforseo.com/v3/appendix/errors/ | 2026-06-26 | high |
 | Tasks per POST array | up to 100 (1 for Live) | https://docs.dataforseo.com/v3/appendix/errors/ | 2026-06-26 | high |
 | Live timeout | 120 seconds | https://docs.dataforseo.com/v3/appendix/errors/ | 2026-06-26 | high |
@@ -36,7 +36,7 @@ deprecation notes, and confidence.
 |---|---|---|---:|---|
 | DataForSEO Labs (most live endpoints) | ~0.0101-0.0105 per call | https://dataforseo.com/pricing | 2026-06-26 | high |
 | Labs search_intent | ~0.0011 per call | https://dataforseo.com/pricing | 2026-06-26 | high |
-| SERP Google/Bing organic Live Advanced (depth 10) | ~0.0020 per call | https://dataforseo.com/pricing | 2026-06-26 | high |
+| Google and Bing Organic Live Advanced (depth 10) | Bing stays at $0.002. Google Organic Live (10 results) costs $0.002 through 20 December 2026 and $0.004 by default from 21 December 2026. | DataForSEO customer notices (25 November and 7 December 2026) | 2026-12-16 | high |
 | Keywords Data Google Ads (search_volume / keywords_for_site) | ~0.075 per call | https://dataforseo.com/pricing | 2026-06-26 | high |
 | Keywords Data clickstream search volume | ~0.15 per call | https://dataforseo.com/pricing | 2026-06-26 | high |
 | Domain Analytics whois overview | ~0.101 per call | https://dataforseo.com/pricing | 2026-06-26 | high |

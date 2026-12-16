@@ -4,9 +4,9 @@ title: "DataForSEO Brain - Operator Dashboard"
 domain: dataforseo
 status: stable
 created: 2026-06-26
-updated: 2026-11-06
+updated: 2026-12-16
 tags: [dataforseo, meta, dashboard, health]
-prices_as_of: 2026-11-06
+prices_as_of: 2026-12-16
 confidence: practitioner
 ---
 
@@ -38,7 +38,7 @@ Every module has a capability concept note, raw endpoint docs, and (where access
 |---|---|---|
 | Cheapest | OnPage instant_pages | $0.00015 per page |
 | Cheap | DataForSEO Labs | $0.012 per task + $0.00012 per item |
-| Cheap | SERP Live Advanced (depth 10) | $0.002 |
+| Cheap | Google Organic Live Advanced (depth 10) | $0.002 through 20 December 2026, $0.004 by default from 21 December 2026 ([[cap-serp-api]]) |
 | Medium | Content Analysis | $0.024 per task (Search and the trend endpoints add $0.000036 per row) |
 | Higher | Keywords Data Google Ads ([[ent-google-ads-keyword-planner]]) | $0.06 Standard, $0.09 Live per task |
 | Higher | Whois overview | $0.12 per task + $0.0012 per item |
