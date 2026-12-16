@@ -7,7 +7,7 @@ modules: [serp, labs, content-analysis]
 domain: dataforseo
 status: stable
 created: 2026-06-26
-updated: 2026-11-06
+updated: 2026-12-16
 tags: [dataforseo, workflow, skill]
 confidence: practitioner
 ---
@@ -43,16 +43,16 @@ A content topic is selected and needs a brief: a new article in a cluster, a ref
 7. Assemble the brief: target keyword + subtopics to cover, the questions (PAA) to answer, SERP features to win, recommended depth/format from competitor analysis, intent, and a tone/angle informed by sentiment.
 
 ## Cost estimate
-Notation: `task(x)` is the catalog per-task (or per-request, per-SERP) price of endpoint x for the chosen mode; `item(x)` is its per-item or per-row price. Read both from the catalog at run time.
+Notation: `task(x)` is the catalog per-task (or per-request, per-SERP) price of endpoint x for the chosen mode; `item(x)` is its per-item or per-row price. Read both from the catalog at run time. For Google Organic, include one extra base page per task by default from 21 December 2026 if the catalog rate excludes it. See [[cap-serp-api]].
 
 V = SERP query variants (usually 2 to 4).
 - SERP: V x task(`/v3/serp/google/organic/live/advanced`).
 - Labs: task + item x rows for `keyword_ideas`, `related_keywords`, `top_searches`; `search_intent` priced per keyword.
 - Content Analysis: task + item x rows for `search`, `summary`, `sentiment_analysis`; the costliest step per call, so cap rows.
 
-Cheapest mode: SERP in the Standard queue (`serp/google/organic/task_post`, $0.0006) when the user can wait, Live ($0.002) otherwise. Labs and Content Analysis are Live only.
+Use Standard Normal when you can wait. For 10 Google Organic results, Standard Normal, Standard High and Live cost $0.0006, $0.0012 and $0.002 through 20 December 2026. From 21 December 2026 the defaults are $0.0012, $0.0024 and $0.004 respectively. See [[cap-serp-api]]. Labs and Content Analysis are Live only.
 
-Typical run (3 SERP variants Live, 3 Labs calls (150 items), 2 Content Analysis calls (51 rows)): 3 x $0.002 + 3 x $0.012 + 150 x $0.00012 + 2 x $0.024 + 51 x $0.000036 = $0.10984 (list prices from `research/endpoints.json`, checked 2026-11-06).
+Typical run (three Live checks, three Labs calls with 150 items total and two Content Analysis calls with 51 rows total, Google Organic depth 10): 3 x $0.002 + $0.103836 = $0.109836 through 20 December 2026. From 21 December 2026 the default is 3 x $0.004 + $0.103836 = $0.115836. See [[cap-serp-api]].
 
 ## Output
 A writer-ready content brief: target keyword and weighted subtopics, the questions to answer, SERP features to target, competitor depth/format benchmark, intent classification, and a sentiment-informed angle. Feeds the editorial pipeline and complements [[keyword-research]].

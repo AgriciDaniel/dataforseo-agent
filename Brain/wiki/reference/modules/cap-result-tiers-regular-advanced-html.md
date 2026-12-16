@@ -5,13 +5,13 @@ domain: dataforseo
 subdomain: platform
 status: stable
 created: 2026-06-26
-updated: 2026-11-06
+updated: 2026-12-16
 tags: [dataforseo, platform, serp]
 related:
  - "[[cap-serp-api]]"
  - "[[cap-task-vs-live-execution]]"
  - "[[cap-queue-priority-cost-model]]"
-prices_as_of: 2026-11-06
+prices_as_of: 2026-12-16
 confidence: evidence-based
 ---
 
@@ -37,7 +37,7 @@ DataForSEO lets you choose how richly a result is parsed. The tier you request c
 - Regular: `items[]` of organic/paid types only.
 - Advanced: `items[]` covering every detected element type, including AI features; `item_types` lists what was found (e.g. `ai_overview` auto-included when detected).
 - HTML: a single field with the raw page markup (no structured `items`).
-- Live-observed: all SERP Live calls in `_cost-log.json` used `/live/advanced`; Live is $0.002 per SERP for Google organic, maps, news, images, Bing and YouTube.
+- Live-observed: all SERP Live calls in `_cost-log.json` used `/live/advanced`; Maps, News, Images, Bing and YouTube cost $0.002 per Live SERP. Google Organic Live (10 results) costs $0.002 through 20 December 2026 and $0.004 by default from 21 December 2026. See [[cap-serp-api]].
 
 ## Cost & method notes
 Regular and Advanced are the common analytical tiers; HTML is for raw capture/auditing. HTML results have a shorter retention (7 days) than Standard parsed results (30 days), and once a Page Screenshot is generated its URL is accessible only 1 day. Advanced is the default for full SERP-feature tracking. Async AI Overview expansion (`load_async_ai_overview=true`) bills extra; `expand_ai_overview=true` is free on HTML endpoints. See [[cap-serp-google-verticals]].
@@ -57,7 +57,7 @@ This choice feeds [[rank-tracking]], [[content-brief]], and the routing in [[whi
 - Page Screenshot URLs are accessible only 1 day once generated. See [[cap-onpage-api]].
 - `load_async_ai_overview=true` bills extra; `expand_ai_overview=true` is free on HTML endpoints.
 - Tier is mirrored by `postback_data` when results are pushed via postback. See [[cap-webhooks-pingback-postback]].
-- All SERP Live calls observed in `_cost-log.json` used `/live/advanced` ($0.002 per SERP Live; regular, advanced and HTML cost the same).
+- All SERP Live calls observed in `_cost-log.json` used `/live/advanced` (regular, advanced and HTML cost the same). See [[cap-serp-api]].
 
 ## Related
 - [[index]]

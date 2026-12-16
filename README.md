@@ -64,7 +64,7 @@ Real screenshots from one sitting, about 10 cents of DataForSEO credit in total.
     <td width="50%"><img src="docs/screenshots/trend.png" alt="Line chart of monthly US search volume for crm software, project management software and email marketing software over 12 months" /></td>
   </tr>
   <tr>
-    <td><b>Google rankings</b> (SERP API, $0.002). "Top 10 Google results for best crm software in the US."</td>
+    <td><b>Google rankings</b> (SERP API, $0.002 Live through 20 December 2026, $0.004 by default from 21 December 2026). "Top 10 Google results for best crm software in the US."</td>
     <td><b>Search volume over time</b> (Keywords Data API, $0.06). Three keywords compared across 12 months.</td>
   </tr>
   <tr>
@@ -99,7 +99,7 @@ Your first run:
 > What's my DataForSEO balance?                 (free, no prompt)
 > Top 10 Google results for "best crm" in the US
   ...route, plan and cost...
-  Run it for $0.002?                            (say yes, then approve the request)
+  Run it for $0.002? (example through 20 December 2026, $0.004 by default from 21 December 2026)
 ```
 
 <details>
@@ -124,6 +124,8 @@ Choosing a model:
 <p align="center">
   <img src="docs/readme/cost.svg" width="1200" height="420" alt="DataForSEO Agent cost guard: each DataForSEO API call stops at a gate with its price. The free /dfs-balance call passes with no prompt, paid SEO calls for rank checks and keyword research wait for YES and fill a $1.00 session budget meter, and the call that would cross the budget is blocked with Session budget reached." />
 </p>
+
+The animation uses the Google Organic Live top 10 rate through 20 December 2026. From 21 December 2026, [the default doubles to $0.004](Brain/wiki/reference/modules/cap-serp-api.md).
 
 Every paid DataForSEO call stops at a prompt that shows the method, path, body, number of tasks and the catalog list price, and waits for your yes. "Always allow" covers that one endpoint only. Free calls run without asking: the sandbox, your balance, task results, location and language lists, and docs lookups. Raw calls to `api.dataforseo.com` from the shell or a web fetch ask too.
 
@@ -236,7 +238,7 @@ The app is free and open source (MIT). DataForSEO itself is pay as you go: you p
 <details>
 <summary><b>How much does a typical question cost?</b></summary>
 
-Most single lookups cost a fraction of a cent to a few cents: a top 10 Google check is about $0.002, a backlink summary about $0.02. Bigger jobs, such as a site crawl or a city-wide geogrid, cost more, and the agent shows the arithmetic before it asks. The session budget caps any one session ($1 by default).
+Most single lookups cost a fraction of a cent to a few cents: a backlink summary costs about $0.02. Google Organic Live (10 results) costs $0.002 through 20 December 2026 and $0.004 by default from 21 December 2026. See [Google Organic pricing](Brain/wiki/reference/modules/cap-serp-api.md). Bigger jobs, such as a site crawl or a city-wide geogrid, cost more, and the agent shows the arithmetic before it asks. The session budget caps any one session ($1 by default).
 
 </details>
 

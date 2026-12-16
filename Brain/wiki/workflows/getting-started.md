@@ -8,7 +8,7 @@ domain: dataforseo
 status: stable
 confidence: practitioner
 created: 2026-11-06
-updated: 2026-11-07
+updated: 2026-12-16
 tags: [dataforseo, workflow, skill]
 ---
 
@@ -28,22 +28,22 @@ First run, "is it working", "test my setup", or a credentials or balance error.
 - `GET /v3/appendix/user_data` (free: login, balance in `money.balance`, rate limits, account prices)
 - `GET /v3/appendix/status` (free, at most 10 per minute: is any API degraded)
 - `POST /v3/serp/google/organic/live/advanced` on `https://sandbox.dataforseo.com` (free, dummy data)
-- `POST /v3/serp/google/organic/live/advanced` on `https://api.dataforseo.com` (one real SERP, $0.002)
+- `POST /v3/serp/google/organic/live/advanced` on `https://api.dataforseo.com` (one real SERP, see [[cap-serp-api]])
 
 ## Steps
 1. Call `user_data`. A 401 or 40100 means wrong credentials: tell the user which environment variables the app reads (`DATAFORSEO_LOGIN` or the name set at install, and `DATAFORSEO_PASSWORD`), never their values. The password is the API password from the dashboard's API Access tab, not the account password. 40104 means the account still needs email or phone verification (`research/status-codes.json`, checked 2026-11-06).
 2. Report the balance. Under $1, suggest a top up ($50 minimum, balance never expires) before real work ([[sandbox-and-account]]).
 3. Call `status` and mention any API that is not ok.
 4. Run the sandbox SERP call by direct HTTP with the same credentials (the MCP server cannot reach the sandbox). Show that the shape works and say the data is dummy.
-5. Offer one real call: one keyword, settings location and language, Live, $0.002. If the user wants it, make the call; the app's request prompt is the approval ([[budget-gates]]).
+5. Offer one real call: one keyword, settings location and language, Live. Quote the rate for the run date ([[cap-serp-api]]). If the user wants it, make the call; the app's request prompt is the approval ([[budget-gates]]).
 6. Show the result, then suggest two workflows that fit what the user said they want.
 
 ## Cost estimate
 Steps 1 to 4 are free. Step 5: 1 x task(`google/organic/live/advanced`).
 
-Cheapest mode: the same SERP in the Standard queue costs $0.0006 but takes minutes; for a first test the instant Live call is worth the difference.
+For 10 Google Organic results, Standard Normal, Standard High and Live cost $0.0006, $0.0012 and $0.002 through 20 December 2026. From 21 December 2026 the defaults are $0.0012, $0.0024 and $0.004 respectively. See [[cap-serp-api]].
 
-Typical run (all free checks plus one real SERP): $0.002 (list prices from `research/endpoints.json`, checked 2026-11-06).
+Typical run: all checks are free except the single Live call above.
 
 ## Output
 Setup verdict (credentials, balance, API status), proof the sandbox works, and one real result.

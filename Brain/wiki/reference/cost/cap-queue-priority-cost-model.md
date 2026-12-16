@@ -5,13 +5,13 @@ domain: dataforseo
 subdomain: platform
 status: stable
 created: 2026-06-26
-updated: 2026-11-06
+updated: 2026-12-16
 tags: [dataforseo, platform, pricing]
 related:
  - "[[cap-task-vs-live-execution]]"
  - "[[cap-platform-architecture]]"
  - "[[cap-account-usage-userdata]]"
-prices_as_of: 2026-06-26
+prices_as_of: 2026-12-16
 price_status: pre-2026-07-01-repricing
 confidence: evidence-based
 ---
@@ -37,9 +37,9 @@ DataForSEO is pay-as-you-go: you deposit funds ($50 minimum) and are billed per 
 - Choice of `/live` vs task-based path selects the mode premium.
 
 ## Response / what you get back
-- Reference per Google SERP (10 results): Standard Normal $0.0006 ($600/1M), Standard High $0.0012 ($1,200/1M), Live $0.002 ($2,000/1M). Catalog range overall "$0.60 / 1,000 SERPs to $100 / purchase."
-- List prices (catalog, 2026-11-06): Labs $0.012/task + $0.00012/item; SERP Live advanced $0.002; Google Ads search volume $0.06 Standard, $0.09 Live; Clickstream DataForSEO Search Volume $0.18; Whois overview $0.12 + $0.0012/item; OnPage instant_pages $0.00015; Business Listings search $0.012 + $0.00036/item.
-- Scaled SERP price for 100 results (depth 100 bills 10 base prices): Standard $0.006, Priority $0.012, Live $0.02.
+- For 10 Google Organic results, Standard Normal, Standard High and Live cost $0.0006, $0.0012 and $0.002 through 20 December 2026. From 21 December 2026 the defaults are $0.0012, $0.0024 and $0.004 respectively. See [[cap-serp-api]].
+- List prices (catalog, 2026-11-06): Labs $0.012/task + $0.00012/item; Google Ads search volume $0.06 Standard, $0.09 Live; Clickstream DataForSEO Search Volume $0.18; Whois overview $0.12 + $0.0012/item; OnPage instant_pages $0.00015; Business Listings search $0.012 + $0.00036/item.
+- Google Organic depth 100 costs $0.006 Standard Normal, $0.012 Standard High or $0.02 Live through 20 December 2026. From 21 December 2026 the defaults are $0.0066, $0.0132 and $0.022. See [[cap-serp-api]].
 
 ## Cost & method notes
 > Price status: figures below are 2026-06-26 snapshots taken before the 2026-07-01 repricing. Use them as relative guidance; get current prices from the endpoint catalog or `user_data`.

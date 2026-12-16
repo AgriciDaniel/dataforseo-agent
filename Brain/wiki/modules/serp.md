@@ -6,7 +6,7 @@ agent_description: "Use for live or queued search results: Google organic and ve
 domain: dataforseo
 status: stable
 created: 2026-11-06
-updated: 2026-11-06
+updated: 2026-12-16
 tags: [dataforseo, module]
 confidence: evidence-based
 ---
@@ -32,7 +32,7 @@ Structured search results for a keyword, location, language and device, parsed i
 
 ## Gotchas
 - Special operators (`site:`, `filetype:`, `allinanchor:`) multiply the keyword charge 5x.
-- AI Overview on organic needs `load_async_ai_overview` (extra charge). AI Mode is a separate endpoint at a higher price tier.
+- AI Overview on organic needs `load_async_ai_overview` (extra charge). AI Mode is priced separately. Only Google Organic adds one page per task by default from 21 December 2026. See [[cap-serp-api]].
 - Baidu, Seznam, Google Jobs and Search By Image are queue-only. Google Events is deprecated.
 - Yahoo defaults to 6 results; YouTube counts blocks (`block_depth`), not results.
 - `serp/screenshot` and `serp/ai_summary` need the `task_id` of your own SERP task (screenshot within 7 days, AI summary within 30); an old id returns 40403 at $0. Run the SERP task first.

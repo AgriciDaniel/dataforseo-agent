@@ -8,7 +8,7 @@ domain: dataforseo
 status: stable
 confidence: practitioner
 created: 2026-11-06
-updated: 2026-11-06
+updated: 2026-12-16
 tags: [dataforseo, workflow, skill]
 ---
 
@@ -38,15 +38,15 @@ A one-off question such as "what ranks for X in Y right now", a client screensho
 5. If the user wants a narrative, call `ai_summary` with the task `id` and a short `prompt`.
 
 ## Cost estimate
-Notation: `task(x)` is the catalog per-task (or per-request, per-SERP, per-block) price of endpoint x for the chosen mode; `item(x)` is its per-item or per-row price. Read both from the catalog at run time.
+Notation: `task(x)` is the catalog per-task (or per-request, per-SERP, per-block) price of endpoint x for the chosen mode; `item(x)` is its per-item or per-row price. Read both from the catalog at run time. For Google Organic, include one extra base page per task by default from 21 December 2026 if the catalog rate excludes it. See [[cap-serp-api]].
 
 - 1 x task(`google/organic/live/advanced`), plus one extra base price per add-on enabled and per extra block of depth.
 - Optional: task(`serp/screenshot`) and task(`serp/ai_summary`).
 - For more than a handful of keywords, use the Standard queue instead (see [[rank-tracking]]).
 
-Cheapest mode: Live ($0.002) for one keyword right now; the Standard queue ($0.0006) when a few minutes is fine.
+Use Standard Normal when you can wait. For 10 Google Organic results, Standard Normal, Standard High and Live cost $0.0006, $0.0012 and $0.002 through 20 December 2026. From 21 December 2026 the defaults are $0.0012, $0.0024 and $0.004 respectively. See [[cap-serp-api]].
 
-Typical run (1 SERP Live plus a screenshot): $0.002 + $0.004 = $0.006 (list prices from `research/endpoints.json`, checked 2026-11-06).
+Typical run (one Live check and a screenshot, Google Organic depth 10): $0.002 + $0.004 = $0.006 through 20 December 2026. From 21 December 2026 the default is $0.004 + $0.004 = $0.008. See [[cap-serp-api]].
 
 ## Output
 A short table of the top results and the SERP features present, plus the screenshot and summary if requested.
