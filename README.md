@@ -10,6 +10,16 @@ Claude, ChatGPT, Gemini and 75+ AI model providers.
   <img src="docs/screenshots/home.png" width="1100" alt="DataForSEO Agent home screen in the terminal: chat sidebar on the left, the prompt with four starter questions, and the three Homies walking past a keyword ideas station" />
 </p>
 
+<!-- partner:dataforseo start -->
+<p align="center">
+  <a href="https://l.dataforseo.com/4wk8EMo"><picture>
+    <source media="(max-width: 540px)" srcset=".github/partner/dataforseo-card-phone.svg" />
+    <img src=".github/partner/dataforseo-card.svg" width="1200" alt="DataForSEO, official SEO data partner, paid partnership. Live SERP, keyword and backlink data for DataForSEO Agent. Pay as you go. Get API key." />
+  </picture></a><br />
+  <sub>Paid partnership with DataForSEO</sub>
+</p>
+<!-- partner:dataforseo end -->
+
 <h1 align="center">DataForSEO Agent</h1>
 
 <p align="center">
@@ -83,7 +93,7 @@ Real screenshots from one sitting, about 10 cents of DataForSEO credit in total.
   <img src="docs/readme/install.svg" width="1200" height="420" alt="Install DataForSEO Agent in three commands: tools/install.sh, dataforseo-agent-setup to connect your DataForSEO API account, set a session budget and market and pick any AI model, then dataforseo to start. Press start: the three bots boot up while the counters fill to 14 SEO agents and 33 SEO workflow skills." />
 </p>
 
-You need [Bun](https://bun.sh), Python 3, Node 22 or newer (for the DataForSEO MCP server) and a [DataForSEO](https://dataforseo.com) account.
+You need [Bun](https://bun.sh), Python 3, Node 22 or newer (for the DataForSEO MCP server) and a [DataForSEO](https://l.dataforseo.com/4wk8EMo) account (paid partnership).
 
 ```bash
 git clone https://github.com/AgriciDaniel/dataforseo-agent.git
